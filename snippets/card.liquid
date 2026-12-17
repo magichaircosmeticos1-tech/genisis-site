@@ -3,7 +3,7 @@
 {%- assign inst = p.price | divided_by: 3 | money -%}
 {%- capture b -%}
 {%- if badges != blank -%}{%- assign bl = badges | split: '|' -%}{%- for x in bl -%}{%- assign xb = x | split: ':' -%}<span class="bp {{ xb[1] }}">{{ xb[0] }}</span>{%- endfor -%}{%- endif -%}
-{%- for t in p.tags -%}{%- if t contains 'Vence ' -%}<span class="bp bo">{{ t }}</span>{%- endif -%}{%- endfor -%}
+{%- for t in p.tags -%}{%- if t contains 'Vence ' or t == 'Novo' or t == 'Lançamento' -%}<span class="bp bo">{{ t }}</span>{%- elsif t == 'Destaque' -%}<span class="bp bd">{{ t }}</span>{%- endif -%}{%- endfor -%}
 {%- unless p.available -%}<span class="bp bd">Esgotado</span>{%- endunless -%}
 {%- endcapture -%}
 <div class="pc{% unless p.available %} pc-off{% endunless %}">{% if b != blank %}<div class="pbadges">{{ b }}</div>{% endif %}<div class="piw" style="cursor:pointer" onclick="openProductModal('{{ p.handle }}')">{% if p.featured_image %}{{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: p.title }}{% endif %}</div><div class="pinfo"><p class="pname">{{ p.title }}</p><div class="price-row"><span class="pm">{{ p.price | money }}</span>{% if p.compare_at_price > p.price %}<span class="po">{{ p.compare_at_price | money }}</span>{% endif %}</div><p class="pi">3x de {{ inst }} sem juros</p><a class="bcomp" href="{{ p.url }}" data-product="{{ p.handle }}" style="text-decoration:none;display:block;text-align:center;cursor:pointer" onclick="openProductModal('{{ p.handle }}');return false;">{% if p.available %}Comprar{% else %}Esgotado{% endif %}</a></div></div>
