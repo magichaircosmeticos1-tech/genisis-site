@@ -7,8 +7,9 @@ Site da Genisis Nutrition e futuro tema Shopify.
 
 - `index.html` — página do site (só a estrutura HTML).
 - `assets/css/` — estilos (`style.css` é o principal).
-- `assets/js/` — scripts (`main-3.js` tem o catálogo `PRODUCTS`).
-- `assets/img/` — imagens (logo, ícones, destaques e produtos).
+- `assets/js/` — scripts (`main-3.js` tem o catálogo `PRODUCTS`: 71 produtos, preços da Tray em 17/12/2026).
+- `assets/img/` — imagens (logo, ícones, destaques).
+- `assets/img/produtos/` — fotos dos 71 produtos em WebP 1200px, fundo branco padronizado (foto 1 = principal).
 
 ## Plano
 

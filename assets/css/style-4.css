@@ -26,3 +26,22 @@
 .pmodal-table td:last-child{text-align:right;color:#0a0a0a;font-weight:800}
 body.pmodal-lock{overflow:hidden}
 @media(max-width:700px){.pmodal{grid-template-columns:1fr}.pmodal-imgwrap{min-height:220px}.pmodal-body{padding:24px}}
+
+/* catálogo: galeria do modal, preço antigo, esgotado, outlet */
+.pmodal-media{display:flex;flex-direction:column;background:#111}
+.pmodal-media .pmodal-imgwrap{background:#fff}
+.pmodal-thumbs{display:flex;gap:8px;padding:10px 12px 14px;overflow-x:auto;background:#111}
+.pmodal-thumb{flex:0 0 54px;height:54px;border-radius:8px;border:2px solid #2a2a2a;background:#fff;padding:3px;cursor:pointer}
+.pmodal-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.pmodal-thumb.active,.pmodal-thumb:hover{border-color:var(--laranja)}
+.pmodal-desc{white-space:pre-line}
+.pmodal-old{font-size:14px;color:#777;text-decoration:line-through;font-weight:600;margin-left:6px}
+.pc{position:relative}
+.pc-off .piw img{opacity:.45;filter:grayscale(.6)}
+.pc-off .bcomp{background:#333;cursor:not-allowed}
+.outlet-hdr{margin:48px 0 20px}
+.outlet-hdr .sec-title span{color:var(--laranja)}
+.pmodal-close{background:#111 !important;color:#fff !important;border:1px solid #333 !important;z-index:3}
+.pmodal-old{white-space:nowrap}
+.pmodal-thumbs:empty{display:none}
+#pmodal-btns button.bcomp[disabled]{background:#333}
