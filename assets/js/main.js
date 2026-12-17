@@ -1,0 +1,1 @@
+function showCategory(cat){document.querySelectorAll(".cat-page").forEach(function(el){el.style.display="none";});document.getElementById("page-"+cat).style.display="block";document.querySelectorAll(".nav a").forEach(function(a){a.classList.remove("on");});document.getElementById("navlink-"+cat).classList.add("on");window.scrollTo({top:0,behavior:"smooth"});}
