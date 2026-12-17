@@ -4,7 +4,6 @@ Site da Genisis Nutrition e futuro tema Shopify.
 
 ## Estrutura
 
-- `original/index.html` — cópia intacta do site publicado em https://genisis-site.vercel.app/ (17/12/2026). Não editar: é o backup de referência.
 
 - `index.html` — página do site (só a estrutura HTML).
 - `assets/css/` — estilos (`style.css` é o principal).
@@ -19,3 +18,5 @@ Site da Genisis Nutrition e futuro tema Shopify.
 4. Últimas alterações
 5. Tema Shopify + catálogo via Bling
 6. Publicar
+
+Backup do HTML original (arquivo único de 7,3 MB): branch `backup-site-vercel`.
