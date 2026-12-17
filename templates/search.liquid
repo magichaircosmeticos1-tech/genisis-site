@@ -1,0 +1,8 @@
+<div class="gp-wrap">
+  <h1 class="sec-title">Busca{% if search.terms != blank %}: <span>{{ search.terms | escape }}</span>{% endif %}</h1>
+  <form action="{{ routes.search_url }}" method="get" class="gs-form"><input type="text" name="q" value="{{ search.terms | escape }}" placeholder="O que você procura?"><input type="hidden" name="type" value="product"><button class="bcomp" type="submit">Buscar</button></form>
+  {%- paginate search.results by 48 -%}
+  <div class="pg">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'card', product: item %}{%- endif -%}{%- endfor -%}</div>
+  {%- if search.performed and search.results_count == 0 -%}<p class="gs-vazio">Nenhum produto encontrado.</p>{%- endif -%}
+  {%- endpaginate -%}
+</div>

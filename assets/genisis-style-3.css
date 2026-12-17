@@ -1,0 +1,22 @@
+.fmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px}
+.fmodal-overlay.show{display:flex}
+.fmodal{background:var(--card);border:1px solid #222;border-radius:16px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;position:relative;padding:44px 40px}
+.fmodal::-webkit-scrollbar{width:8px}
+.fmodal::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+.fmodal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid #2a2a2a;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.fmodal-close:hover{background:var(--laranja);border-color:var(--laranja)}
+.fmodal-content{display:none}
+.fmodal-content .fm-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);border-radius:20px;padding:5px 14px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--laranja);margin-bottom:14px;text-transform:uppercase}
+.fmodal-content h2{font-size:26px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:22px;line-height:1.15}
+.fmodal-content h2 span{color:var(--laranja)}
+.fmodal-content h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--laranja);margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+.fmodal-content h3:first-of-type{margin-top:0}
+.fmodal-content p{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.72);margin-bottom:10px}
+.fmodal-content ul{margin:6px 0 16px 4px;padding:0;list-style:none}
+.fmodal-content li{font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.72);margin-bottom:6px;padding-left:20px;position:relative}
+.fmodal-content li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.fmodal-content .fm-closing{color:#fff;font-weight:700;margin-top:18px;font-size:15px}
+.fmodal-content .fm-cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--laranja);color:#fff;font-weight:800;padding:14px 28px;border-radius:8px;text-decoration:none;font-size:14px;transition:.2s;box-shadow:0 8px 20px rgba(255,107,0,.3)}
+.fmodal-content .fm-cta:hover{background:var(--esc);transform:translateY(-2px)}
+body.fmodal-lock{overflow:hidden}
+@media(max-width:640px){.fmodal{padding:32px 22px}.fmodal-content h2{font-size:21px}}

@@ -1,0 +1,23 @@
+<div class="gp-wrap">
+  <div class="gp-produto">
+    <div class="pmodal-media gp-media">
+      <div class="pmodal-imgwrap gp-imgwrap">{% if product.featured_image %}<img id="gp-img" src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title | escape }}">{% endif %}</div>
+      {%- if product.images.size > 1 -%}
+      <div class="pmodal-thumbs">{%- for im in product.images -%}<button type="button" class="pmodal-thumb{% if forloop.first %} active{% endif %}" onclick="document.getElementById('gp-img').src='{{ im | image_url: width: 1000 }}';this.parentNode.querySelectorAll('.pmodal-thumb').forEach(function(x){x.classList.remove('active')});this.classList.add('active')"><img src="{{ im | image_url: width: 120 }}" alt="" loading="lazy"></button>{%- endfor -%}</div>
+      {%- endif -%}
+    </div>
+    <div class="pmodal-body gp-body">
+      <h1 class="pmodal-title">{{ product.title }}</h1>
+      <div class="pmodal-price-row"><span class="pmodal-price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <span class="pmodal-old">{{ product.compare_at_price | money }}</span>{% endif %}</span><span class="pmodal-inst">ou 3x de {{ product.price | divided_by: 3 | money }} sem juros</span></div>
+      {%- form 'product', product, class: 'gp-form' -%}
+        {%- unless product.has_only_default_variant -%}
+        <div class="pmodal-flavors">{%- for v in product.variants -%}<label class="pmodal-flavor-btn gp-flavor"><input type="radio" name="id" value="{{ v.id }}"{% if v == product.selected_or_first_available_variant %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} (esgotado){% endunless %}</label>{%- endfor -%}</div>
+        {%- else -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endunless -%}
+        <div class="pmodal-btns"><button type="submit" class="bcomp gp-buy"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Comprar{% else %}Esgotado{% endif %}</button></div>
+      {%- endform -%}
+      <div class="gp-desc">{{ product.description }}</div>
+    </div>
+  </div>
+</div>
