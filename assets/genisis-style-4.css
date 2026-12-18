@@ -46,8 +46,6 @@ body.pmodal-lock{overflow:hidden}
 .pmodal-thumbs:empty{display:none}
 #pmodal-btns button.bcomp[disabled]{background:#333}
 
-<<<<<<< HEAD
-=======
 /* ===== Destaques em painéis que expandem (inspirado Attack Shark / Razer) ===== */
 .fx-sec{background:var(--preto);border-top:1px solid #161616}
 .fx-acc{display:flex;gap:12px;height:560px}
@@ -99,6 +97,5 @@ body.pmodal-lock{overflow:hidden}
 .stories-scroll{gap:28px}
 @media (max-width:600px){.stories-scroll{gap:16px;justify-content:flex-start}}
 
->>>>>>> layout-teste
 /* Selo ANVISA: duas linhas sem quebrar */
 .nh-trust-item span{white-space:nowrap}
