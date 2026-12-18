@@ -1,0 +1,98 @@
+.pmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:9997;display:none;align-items:center;justify-content:center;padding:20px}
+.pmodal-overlay.show{display:flex}
+.pmodal{background:var(--card);border:1px solid #222;border-radius:16px;max-width:820px;width:100%;max-height:88vh;overflow-y:auto;position:relative;display:grid;grid-template-columns:320px 1fr;align-items:start}
+.pmodal::-webkit-scrollbar{width:8px}
+.pmodal::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+.pmodal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid #2a2a2a;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:.2s}
+.pmodal-close:hover{background:var(--laranja);border-color:var(--laranja)}
+.pmodal-imgwrap{background:#111;display:flex;align-items:center;justify-content:center;padding:28px;height:320px}
+.pmodal-imgwrap img{max-width:100%;max-height:340px;object-fit:contain}
+.pmodal-body{padding:32px 32px 32px 0;padding-left:32px}
+.pmodal-title{font-size:22px;font-weight:900;color:#fff;text-transform:uppercase;margin-bottom:14px;line-height:1.2}
+.pmodal-flavors{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pmodal-flavor-btn{padding:9px 16px;border-radius:8px;border:1px solid #2a2a2a;background:#181818;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.pmodal-flavor-btn.active{background:var(--laranja);border-color:var(--laranja)}
+.pmodal-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+.pmodal-price{font-size:28px;font-weight:900;color:#fff}
+.pmodal-inst{font-size:12px;color:rgba(255,255,255,.55)}
+.pmodal-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pmodal-table-btn{background:none;border:1px solid #333;color:rgba(255,255,255,.75);font-size:12px;font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;transition:.2s}
+.pmodal-table-btn:hover,.pmodal-table-btn.active{border-color:var(--laranja);color:var(--laranja)}
+.pmodal-table{display:none;width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.3);border:1px solid #e2e2e2}
+.pmodal-table.show{display:table}
+.pmodal-table caption{caption-side:top;text-align:left;font-size:12px;color:#fff;padding:10px 12px;font-weight:800;background:var(--laranja);letter-spacing:.3px}
+.pmodal-table td{padding:8px 12px;border-bottom:1px solid #eee;color:#2a2a2a}
+.pmodal-table tr:last-child td{border-bottom:none}
+.pmodal-table td:last-child{text-align:right;color:#0a0a0a;font-weight:800}
+body.pmodal-lock{overflow:hidden}
+@media(max-width:700px){.pmodal{grid-template-columns:1fr}.pmodal-imgwrap{min-height:220px}.pmodal-body{padding:24px}}
+
+/* catálogo: galeria do modal, preço antigo, esgotado, outlet */
+.pmodal-media{display:flex;flex-direction:column;background:#111}
+.pmodal-media .pmodal-imgwrap{background:#fff}
+.pmodal-thumbs{display:flex;gap:8px;padding:10px 12px 14px;overflow-x:auto;background:#111}
+.pmodal-thumb{flex:0 0 54px;height:54px;border-radius:8px;border:2px solid #2a2a2a;background:#fff;padding:3px;cursor:pointer}
+.pmodal-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.pmodal-thumb.active,.pmodal-thumb:hover{border-color:var(--laranja)}
+.pmodal-desc{white-space:pre-line}
+.pmodal-old{font-size:14px;color:#777;text-decoration:line-through;font-weight:600;margin-left:6px}
+.pc{position:relative}
+.pc-off .piw img{opacity:.45;filter:grayscale(.6)}
+.pc-off .bcomp{background:#333;cursor:not-allowed}
+.outlet-hdr{margin:48px 0 20px}
+.outlet-hdr .sec-title span{color:var(--laranja)}
+.pmodal-close{background:#111 !important;color:#fff !important;border:1px solid #333 !important;z-index:3}
+.pmodal-old{white-space:nowrap}
+.pmodal-thumbs:empty{display:none}
+#pmodal-btns button.bcomp[disabled]{background:#333}
+
+/* ===== Destaques em painéis que expandem (inspirado Attack Shark / Razer) ===== */
+.fx-sec{background:var(--preto);border-top:1px solid #161616}
+.fx-acc{display:flex;gap:12px;height:560px}
+.fx-p{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#151515 0%,#0b0b0b 100%);border:1px solid #1f1f1f;
+  transition:flex-grow .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.fx-acc:hover .fx-p{flex-grow:.75}
+.fx-acc .fx-p:hover{flex-grow:2.4;border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 18px 60px -20px var(--ac)}
+.fx-glow{position:absolute;left:50%;bottom:-18%;width:130%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 38%,transparent),transparent 70%);opacity:.55;transition:opacity .5s,transform .55s}
+.fx-p:hover .fx-glow{opacity:1;transform:translateX(-50%) scale(1.08)}
+.fx-top{position:relative;z-index:2;padding:26px 22px 0;text-align:center;transition:padding .5s}
+.fx-kick{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;background:var(--ac);padding:4px 9px;border-radius:999px;margin-bottom:12px}
+.fx-name{font-size:24px;line-height:1.05;font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.fx-name small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#9a9a9a;margin-top:6px}
+.fx-sub{font-size:14px;color:#cfcfcf;margin:12px auto 0;max-width:30ch;opacity:0;max-height:0;transition:opacity .35s .1s,max-height .4s}
+.fx-p:hover .fx-sub{opacity:1;max-height:60px}
+.fx-img{position:absolute;z-index:1;left:50%;bottom:98px;height:47%;width:auto;max-width:86%;object-fit:contain;transform:translateX(-50%);
+  filter:drop-shadow(0 24px 30px rgba(0,0,0,.7));transition:height .55s cubic-bezier(.2,.8,.2,1),transform .55s}
+.fx-p:hover .fx-img{height:52%;transform:translateX(-50%) translateY(-4px)}
+.fx-buy{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(8px);border:1px solid #232323;border-radius:14px;padding:12px 12px 12px 16px}
+.fx-price{display:block;font-size:20px;font-weight:900}
+.fx-inst{display:block;font-size:11px;color:#9a9a9a;margin-top:2px;white-space:nowrap}
+.fx-btn{flex-shrink:0;background:var(--laranja);color:#fff;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:11px 16px;border-radius:10px;transition:background .2s}
+.fx-p:hover .fx-btn{background:#ff7d1f}
+.fx-btn{display:none}.fx-buy{justify-content:center;text-align:center}
+.fx-p:hover .fx-btn{display:block}.fx-p:hover .fx-buy{justify-content:space-between;text-align:left}
+.fx-acc:hover .fx-p:not(:hover) .fx-inst,.fx-acc:hover .fx-p:not(:hover) .fx-btn{display:none}
+.fx-acc:hover .fx-p:not(:hover) .fx-buy{justify-content:center;padding:12px}
+.fx-acc:hover .fx-p:not(:hover) .fx-name{font-size:18px}
+@media (max-width:900px){
+  .fx-acc{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+  .fx-acc::-webkit-scrollbar{display:none}
+  .fx-p,.fx-acc:hover .fx-p,.fx-acc .fx-p:hover{flex:0 0 74%;height:470px;scroll-snap-align:center}
+  .fx-sub{opacity:1;max-height:60px}
+  .fx-btn,.fx-acc:hover .fx-p:not(:hover) .fx-inst,.fx-acc:hover .fx-p:not(:hover) .fx-btn{display:block}
+  .fx-buy{justify-content:space-between;text-align:left;padding:10px 10px 10px 14px}
+  .fx-p,.fx-acc:hover .fx-p,.fx-acc .fx-p:hover{flex:0 0 80%}
+  .fx-inst{white-space:normal;font-size:10.5px}
+  .fx-price{font-size:18px}
+  .fx-btn{padding:10px 12px;font-size:11px}
+  .fx-img,.fx-p:hover .fx-img{height:44%;bottom:96px}
+  .fx-sub{font-size:13px}
+  .fx-acc:hover .fx-p:not(:hover) .fx-buy{justify-content:space-between}
+  .fx-acc:hover .fx-p:not(:hover) .fx-name{font-size:24px}
+}
+/* Stories: 6 círculos, mais respiro */
+.stories-scroll{gap:28px}
+@media (max-width:600px){.stories-scroll{gap:16px;justify-content:flex-start}}

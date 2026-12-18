@@ -1,0 +1,33 @@
+<div class="gp-wrap gc">
+  <h1 class="sec-title">Seu <span>Carrinho</span></h1>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post" class="gc-form">
+    <div class="gc-itens">
+    {%- for item in cart.items -%}
+      <div class="gc-item">
+        <a href="{{ item.url }}" class="gc-img">{% if item.image %}<img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}">{% endif %}</a>
+        <div class="gc-info">
+          <a href="{{ item.url }}" class="gc-nome">{{ item.product.title }}</a>
+          {%- unless item.product.has_only_default_variant -%}<span class="gc-var">Sabor: {{ item.variant.title }}</span>{%- endunless -%}
+          <span class="gc-preco">{{ item.final_price | money }}</span>
+        </div>
+        <div class="gc-qtd">
+          <input type="number" name="updates[]" id="q-{{ forloop.index }}" value="{{ item.quantity }}" min="0" aria-label="Quantidade">
+          <a href="{{ item.url_to_remove }}" class="gc-remover">Remover</a>
+        </div>
+        <div class="gc-total">{{ item.final_line_price | money }}</div>
+      </div>
+    {%- endfor -%}
+    </div>
+    <div class="gc-resumo">
+      <div class="gc-sub"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+      <p class="gc-obs">Frete e descontos calculados no pagamento. Frete grátis acima de R$ 199,99 (SP Capital) e R$ 249,99 (Brasil).</p>
+      <button type="submit" name="update" class="btn-b gc-atualizar">Atualizar carrinho</button>
+      <button type="submit" name="checkout" class="bcomp gc-finalizar">Finalizar compra</button>
+      <a href="{{ routes.root_url }}" class="gc-continuar">← Continuar comprando</a>
+    </div>
+  </form>
+  {%- else -%}
+  <div class="gc-vazio"><p>Seu carrinho está vazio.</p><a href="{{ routes.root_url }}" class="bcomp gc-finalizar">Ver produtos</a></div>
+  {%- endif -%}
+</div>

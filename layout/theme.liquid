@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if template.name == 'index' %}Genisis Nutrition{% else %}{{ page_title }} | Genisis Nutrition{% endif %}</title>
+{% if template.name == 'index' %}<meta name="description" content="Genisis Nutrition — suplementos alimentares premium para performance, qualidade e resultado real. Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genisis Nutrition">
+<meta property="og:title" content="Genisis Nutrition — Suplementos de verdade, resultado real">
+<meta property="og:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA. Frete grátis e parcelamento sem juros.">
+<meta property="og:image" content="{{ 'logo-genisis.png' | asset_url | prepend: 'https:' }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Genisis Nutrition — Suplementos de verdade, resultado real">
+<meta name="twitter:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA.">
+<meta name="twitter:image" content="{{ 'logo-genisis.png' | asset_url | prepend: 'https:' }}">{% else %}<meta name="description" content="{{ page_description | default: shop.description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{{ 'genisis-style.css' | asset_url | stylesheet_tag }}
+{{ 'genisis-loja.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body class="tpl-{{ template.name }}">
+<div class="frete"><div class="frete-inner"><span>🚚 Frete Grátis acima de R$199,99 SP Capital &nbsp;|&nbsp; R$249,99 Brasil — Confira no Pagamento</span><span>🚚 Frete Grátis acima de R$199,99 SP Capital &nbsp;|&nbsp; R$249,99 Brasil — Confira no Pagamento</span></div></div><header><div class="hdr"><a href="{{ routes.root_url }}" class="logo"><img src="{{ 'logo-genisis.png' | asset_url }}" alt="Genisis Nutrition"></a><div class="search" id="site-search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="site-search-input" placeholder="O que você procura?" autocomplete="off"><div class="search-results" id="site-search-results"></div></div><div class="hdr-actions"><a href="#" class="hbtn" onclick="openFooterModal('sac');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SAC</a><a href="{{ routes.account_url }}" class="hbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Conta</a><a href="{{ routes.cart_url }}" class="hbtn cart-wrap">{% if cart.item_count > 0 %}<span class="cart-count">{{ cart.item_count }}</span>{% endif %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Carrinho</a></div></div></header><nav><div class="nav"><a href="#" onclick="showCategory('home');return false;" id="navlink-home"{% if template.name == "index" %} class="on"{% endif %}>Todos</a><a href="#" onclick="showCategory('nutrition');return false;" id="navlink-nutrition">Nutrition</a><a href="#" onclick="showCategory('nutraceuticos');return false;" id="navlink-nutraceuticos">Nutracêuticos</a><a href="#" onclick="showCategory('kits');return false;" id="navlink-kits">Kits &amp; Ofertas</a></div></nav><main id="conteudo">
+{{ content_for_layout }}
+</main>
+<script src="{{ 'genisis-main.js' | asset_url }}" defer></script>
+<footer><div class="fi"><div class="fb"><img src="{{ 'logo-genisis.png' | asset_url }}" alt="Genisis Nutrition" style="height:58px"><p>Suplementos premium para quem leva o treino a sério. Fórmulas para performance, qualidade e resultado real.</p></div><div class="fc"><h4>Categorias</h4><a href="#" onclick="showCategory('nutrition');return false;">Nutrition</a><a href="#" onclick="showCategory('nutraceuticos');return false;">Nutracêuticos</a><a href="#" onclick="showCategory('kits');return false;">Kits &amp; Ofertas</a></div><div class="fc"><h4>Institucional</h4><a href="#" onclick="openFooterModal('sobre');return false;">Sobre Nós</a><a href="#" onclick="openFooterModal('revendedor');return false;">Revendedor</a><a href="#" onclick="openFooterModal('seguranca');return false;">Segurança</a><a href="#" onclick="openFooterModal('privacidade');return false;">Política de Privacidade</a><a href="#" onclick="openFooterModal('envio');return false;">Política de Envio</a><a href="#" onclick="openFooterModal('trocas');return false;">Troca e Devolução</a></div><div class="fc f-atend"><h4>Atendimento</h4><a href="tel:+551146794500">📞 (11) 4679-4500</a><a href="https://wa.me/5511995296290" target="_blank" rel="noopener">💬 (11) 99529-6290</a><a href="mailto:ecommerce@genisis.ind.br">✉️ ecommerce@genisis.ind.br</a><p class="f-hours">🕐 Segunda a sexta, das 8h às 17h</p></div><div class="fc"><h4>Redes Sociais</h4><div class="soc soc-col"><a class="soc-item" href="https://www.instagram.com/genisis.nutrition/" target="_blank" rel="noopener"><span class="soc-badge"><span class="soc-badge-inner"><svg viewBox="0 0 56 56" width="56" height="56"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="10" y="10" width="36" height="36" rx="11" fill="url(#igGrad)"/><rect x="16" y="16" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="28" cy="28" r="6.2" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="36.5" cy="19.5" r="1.7" fill="#fff"/></svg></span></span><span>Instagram</span></a><a class="soc-item" href="https://www.tiktok.com/@genisis.nutrition" target="_blank" rel="noopener"><span class="soc-badge"><span class="soc-badge-inner"><svg viewBox="0 0 56 56" width="56" height="56"><rect x="10" y="10" width="36" height="36" rx="11" fill="#010101"/><g transform="translate(19,15)"><path d="M13.5 0c.4 2.9 2.3 4.8 5.2 5v3.4c-1.8.1-3.4-.4-5.2-1.5v7.4c0 5.4-5.9 8.9-10.6 6.1-3-1.8-4.1-5.7-2.5-8.9 1.4-2.9 4.9-4.4 8-3.5v3.6c-1.4-.5-3-.1-3.9 1.1-1 1.3-.8 3.2.5 4.2 1.4 1.1 3.5.8 4.5-.7.4-.5.6-1.2.6-1.9V0h3.4z" fill="#25F4EE" transform="translate(-0.9,-0.9)"/><path d="M13.5 0c.4 2.9 2.3 4.8 5.2 5v3.4c-1.8.1-3.4-.4-5.2-1.5v7.4c0 5.4-5.9 8.9-10.6 6.1-3-1.8-4.1-5.7-2.5-8.9 1.4-2.9 4.9-4.4 8-3.5v3.6c-1.4-.5-3-.1-3.9 1.1-1 1.3-.8 3.2.5 4.2 1.4 1.1 3.5.8 4.5-.7.4-.5.6-1.2.6-1.9V0h3.4z" fill="#FE2C55" transform="translate(0.9,0.9)"/><path d="M13.5 0c.4 2.9 2.3 4.8 5.2 5v3.4c-1.8.1-3.4-.4-5.2-1.5v7.4c0 5.4-5.9 8.9-10.6 6.1-3-1.8-4.1-5.7-2.5-8.9 1.4-2.9 4.9-4.4 8-3.5v3.6c-1.4-.5-3-.1-3.9 1.1-1 1.3-.8 3.2.5 4.2 1.4 1.1 3.5.8 4.5-.7.4-.5.6-1.2.6-1.9V0h3.4z" fill="#fff"/></g></svg></span></span><span>TikTok</span></a><a class="soc-item" href="https://www.youtube.com/@genisisnutrition" target="_blank" rel="noopener"><span class="soc-badge"><span class="soc-badge-inner"><svg viewBox="0 0 56 56" width="56" height="56"><rect x="10" y="14" width="36" height="28" rx="8" fill="#FF0000"/><path d="M24 21.5v13l11-6.5z" fill="#fff"/></svg></span></span><span>YouTube</span></a><a class="soc-item" href="https://www.mercadolivre.com.br/loja/genisis" target="_blank" rel="noopener"><span class="soc-badge"><span class="soc-badge-inner"><img src="{{ 'icone-mercadolivre.png' | asset_url }}" alt="Mercado Livre" width="56" height="56" style="width:64%;height:64%;object-fit:cover;display:block;border-radius:20%"></span></span><span>Mercado Livre</span></a></div></div></div><div class="seal-row"><div class="seal-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.8"><path d="M12 2l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loja Protegida</span></div><div class="seal-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google Safe Browsing</span></div></div><div class="fb-btm" style="flex-direction:column;gap:6px;align-items:center;text-align:center"><div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><span>© 2025 Genisis Nutrition. Todos os direitos reservados.</span><span>🔒 Pagamento 100% seguro</span></div><span>Genisis Indústria e Distribuidora de Suplementos Alimentares, Cosméticos e Saúde LTDA. | CNPJ: 12.165.260/0001-04 | R. Pres. Castelo Branco - Vila Sofia, Ferraz de Vasconcelos - SP, 08532-350</span></div></footer><a href="https://wa.me/5511995296290" class="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>{{ 'genisis-style-2.css' | asset_url | stylesheet_tag }}
+
+{{ 'genisis-style-3.css' | asset_url | stylesheet_tag }}
+
+<div class="fmodal-overlay" id="fmodalOverlay">
+  <div class="fmodal">
+    <button class="fmodal-close" onclick="closeFooterModal()" aria-label="Fechar">✕</button>
+
+    <div class="fmodal-content" id="fmc-sobre">
+      <div class="fm-eyebrow">🧬 Institucional</div>
+      <h2>SOBRE A <span>GENISIS</span></h2>
+
+      <h3>🌱 A Origem</h3>
+      <p>Tudo começou com dois amigos e um propósito em comum: empreender em saúde e bem-estar. Assim nasceu a Genisis Nutrition — porque, pra gente, saúde vai muito além da ausência de doenças: é o pleno funcionamento do corpo.</p>
+      <p>Cada produto da linha Nutrition segue critérios inegociáveis de segurança e rigor absoluto no controle de qualidade. Somos especializados em suplementos para atletas de alta performance e também para quem está começando agora — porque a matéria-prima mais importante pra nós é a biologia humana em sua melhor potência.</p>
+
+      <h3>🎯 O Propósito</h3>
+      <p>Acreditamos que todo mundo merece saúde preservada e nutrição de qualidade. Mas sabemos que boa parte dos bons produtos ainda é inacessível pra maioria das pessoas — e é aí que entramos. Nos posicionamos como agentes de fomento nesse mercado, com uma área exclusiva dedicada à terceirização de produtos, feita para empreendedores que querem colocar a própria marca no mercado com respaldo técnico de verdade.</p>
+
+      <h3>🏆 Diferenciais de Mercado</h3>
+      <p>Acompanhamos de perto todas as etapas de desenvolvimento e produção — a nossa e a de terceiros — sempre com o que há de mais inovador em suplementação alimentar, seguindo à risca as normas da ANVISA e demais órgãos regulatórios.</p>
+      <p>Selecionamos fornecedores com critério rigoroso, com acesso direto aos principais centros de pesquisa do mundo. O objetivo é sempre o mesmo: máxima qualidade com o melhor custo-benefício, rastreabilidade completa da produção até a entrega na casa do cliente final.</p>
+
+      <p class="fm-closing">Seja Genisis. Comece um novo tempo. 🚀</p>
+    </div>
+
+    <div class="fmodal-content" id="fmc-revendedor">
+      <div class="fm-eyebrow">🤝 Parceria</div>
+      <h2>SEJA NOSSO <span>REVENDEDOR</span></h2>
+      <p>Sua loja pode ter produtos de qualidade comprovada, com laudos aprovados pela ANVISA — e todo o suporte da Genisis Nutrition por trás.</p>
+      <p>É rápido: preencha o formulário de cadastro abaixo e nossa equipe entra em contato com todos os detalhes da parceria.</p>
+      <a class="fm-cta" href="https://forms.gle/3ME7LXziDUV23weX9" target="_blank" rel="noopener">📋 Fazer meu cadastro de revendedor</a>
+      <p class="fm-closing" style="margin-top:22px">Seja Genisis! 💪</p>
+    </div>
+
+    <div class="fmodal-content" id="fmc-envio"><div class="fm-eyebrow">🚚 Envio</div><h2>POLÍTICA DE <span>ENVIO</span></h2><p>Preparamos e despachamos cada pedido com cuidado, pra chegar rápido e sem dor de cabeça até você. Aqui está como funciona: 📦</p><h3>🎁 Frete Grátis</h3><ul><li>🌎 Para todo o Brasil, em compras a partir de <strong>R$ 249,99</strong></li><li>🏙️ Só pra São Paulo, o frete grátis já vale a partir de <strong>R$ 199,99</strong></li></ul><h3>⏱️ Prazo de Despacho</h3><ul><li>⚡ Pedido fechado até <strong>10h</strong>? Sai no mesmo dia!</li><li>📅 Depois desse horário, despachamos no <strong>dia seguinte</strong></li></ul><p class="fm-closing">Rápido, do nosso jeito. Boas compras! 💨</p></div><div class="fmodal-content" id="fmc-seguranca">
+      <div class="fm-eyebrow">🔒 Sua proteção</div>
+      <h2>SEGURANÇA</h2>
+      <p>Seus dados de endereço, pagamento e conteúdo do pedido são usados exclusivamente para processar sua compra — nunca divulgados ou repassados para qualquer outro fim.</p>
+      <p>Toda transação que envolve pagamento, seja no cartão de crédito ou por outros meios, é protegida por criptografia SSL (Secure Socket Layer). Isso garante que somente a Genisis Nutrition tem acesso a esses dados durante todo o tráfego de informações.</p>
+    </div>
+
+    <div class="fmodal-content" id="fmc-privacidade">
+      <div class="fm-eyebrow">📄 Transparência</div>
+      <h2>POLÍTICA DE <span>PRIVACIDADE</span></h2>
+      <p>Na Genisis, temos o compromisso de manter sua privacidade durante toda a sua jornada de navegação e compra. Seus dados são registrados de forma automatizada, sem manipulação humana, e eventualmente usados para comunicação relacionada a dúvidas ou à sua satisfação com o pedido.</p>
+
+      <h3>✅ Garantia</h3>
+      <p>Seus dados nunca são trocados ou vendidos para afiliados ou quaisquer outras empresas. Recomendamos que você não compartilhe sua senha com terceiros, nem mesmo com amigos ou familiares. Qualquer alteração nesta política será devidamente informada aqui.</p>
+
+      <h3>📥 Quando coletamos seus dados</h3>
+      <ul>
+        <li>No cadastro de compra em nossa loja</li>
+        <li>No cadastro para receber nossas promoções</li>
+        <li>Ao responder uma pesquisa</li>
+        <li>No cadastro para receber novidades por e-mail</li>
+      </ul>
+
+      <h3>🎯 O que fazemos com seus dados</h3>
+      <p>Seus dados pessoais são peça fundamental para que seu pedido chegue com segurança até você, dentro do prazo informado. A Genisis mantém suas informações em sigilo absoluto, usando-as somente para entender melhor nosso público e aprimorar continuamente nossos produtos e serviços.</p>
+
+      <p class="fm-closing">Boas compras! 🛒</p>
+    </div>
+    <div class="fmodal-content" id="fmc-sac" style="display:none">
+      <div class="fm-eyebrow">🎧 Atendimento</div>
+      <h2>FALE COM O <span>SAC</span></h2>
+
+      <p>Teve algum problema com seu pedido ou precisa de suporte com uma troca, entrega ou outra questão relacionada à sua compra? Nossa equipe está pronta para te ajudar.</p>
+
+      <h3>💬 WhatsApp</h3>
+      <p>Entre em contato pelo WhatsApp do SAC:</p>
+      <p style="font-weight:800;font-size:16px;color:var(--laranja)">(11) 99529-6290</p>
+      <a href="https://wa.me/5511995296290?text=Ol%C3%A1!%20Vim%20do%20site%20da%20Genisis%20Nutrition%20e%20preciso%20de%20uma%20ajuda%20%F0%9F%92%AA" target="_blank" rel="noopener" class="bcomp" style="display:inline-block;width:auto;padding:12px 26px;text-decoration:none;margin-bottom:6px">💬 Falar no WhatsApp</a>
+
+      <h3>📩 Precisando de ajuda com seu pedido?</h3>
+      <p>Para questões relacionadas a pedidos, trocas, entregas ou reclamações, entre em contato com nosso SAC:</p>
+      <p>✉️ <a href="mailto:sac@genisis.ind.br" style="color:var(--laranja)">sac@genisis.ind.br</a></p>
+      <p>📞 (11) 99529-6290</p>
+
+      <h3>🤔 Dúvidas sobre produtos, parcerias ou outros assuntos</h3>
+      <p>Para perguntas gerais sobre a Genisis, nossos produtos ou parcerias comerciais:</p>
+      <p>✉️ <a href="mailto:ecommerce@genisis.ind.br" style="color:var(--laranja)">ecommerce@genisis.ind.br</a></p>
+
+      <h3>🕐 Horário de atendimento</h3>
+      <p>Segunda a sexta, das 8h às 17h. Fora desse horário, você pode enviar sua mensagem normalmente — assim que retornarmos ao expediente, entraremos em contato.</p>
+
+      <p class="fm-closing">Estamos à disposição para te ajudar.</p>
+    </div>
+
+    <div class="fmodal-content" id="fmc-trocas" style="display:none">
+      <div class="fm-eyebrow">🔄 Direito do consumidor</div>
+      <h2>TROCA E <span>DEVOLUÇÃO</span></h2>
+
+      <p>A Genisis Nutrition segue integralmente o Código de Defesa do Consumidor e o Decreto nº 7.962/2013, que regula as compras realizadas pela internet. Abaixo você encontra todas as condições para troca, devolução e reembolso.</p>
+
+      <h3>📅 Direito de arrependimento (7 dias)</h3>
+      <p>Por se tratar de uma compra realizada fora do estabelecimento comercial, você tem o direito de desistir da compra em até <strong>7 (sete) dias corridos</strong>, contados a partir da data de recebimento do produto, sem necessidade de justificativa, conforme o Art. 49 do Código de Defesa do Consumidor.</p>
+      <p>Nesse caso, o produto deve ser devolvido em sua embalagem original, sem indícios de uso e com o lacre de segurança intacto, para garantir a integridade sanitária dos suplementos.</p>
+
+      <h3>⚠️ Produtos com defeito ou avaria</h3>
+      <p>Caso o produto apresente defeito de fabricação, avaria de transporte ou divergência com o que foi anunciado, você tem até <strong>30 (trinta) dias corridos</strong> a partir do recebimento para solicitar a troca ou devolução, conforme o Art. 26 do Código de Defesa do Consumidor.</p>
+
+      <h3>📦 Como solicitar</h3>
+      <ul>
+        <li>Entre em contato com o nosso SAC informando o número do pedido e o motivo da solicitação</li>
+        <li>Nossa equipe vai orientar sobre o envio do produto de volta</li>
+        <li>Após o recebimento e conferência do produto, o reembolso ou a troca é processado</li>
+      </ul>
+
+      <h3>💳 Prazo e forma de reembolso</h3>
+      <p>O reembolso é feito pelo mesmo meio de pagamento utilizado na compra. Cartão de crédito: estorno na fatura, podendo levar até duas faturas subsequentes para aparecer, conforme prazo da administradora do cartão. Pix ou boleto: reembolso em até 10 dias úteis após a confirmação do recebimento e conferência do produto devolvido.</p>
+
+      <h3>🚚 Frete de devolução</h3>
+      <p>Quando a devolução ocorre por direito de arrependimento, o frete de retorno é de responsabilidade do cliente. Quando o motivo é defeito, avaria ou erro no envio, o frete de devolução é de responsabilidade da Genisis Nutrition.</p>
+
+      <p class="fm-closing">Qualquer dúvida, nosso SAC está à disposição para te ajudar em todo o processo.</p>
+    </div>
+
+    
+
+  </div>
+</div>
+
+<script src="{{ 'genisis-modais.js' | asset_url }}" defer></script>
+{{ 'genisis-style-4.css' | asset_url | stylesheet_tag }}
+
+<div class="pmodal-overlay" id="pmodalOverlay">
+  <div class="pmodal">
+    <button class="pmodal-close" onclick="closeProductModal()" aria-label="Fechar">✕</button>
+    <div class="pmodal-media"><div class="pmodal-imgwrap"><img id="pmodal-img" src="" alt=""></div><div class="pmodal-thumbs" id="pmodal-thumbs"></div></div>
+    <div class="pmodal-body">
+      <h3 class="pmodal-title" id="pmodal-title"></h3><p class="pmodal-desc" id="pmodal-desc"></p><div class="pmodal-uso" id="pmodal-uso"></div>
+      <div class="pmodal-flavors" id="pmodal-flavors"></div>
+      <div class="pmodal-price-row"><span class="pmodal-price" id="pmodal-price"></span><span class="pmodal-inst" id="pmodal-inst"></span></div>
+      <div class="pmodal-btns" id="pmodal-btns"></div>
+      <div id="pmodal-tables"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'genisis-produto.js' | asset_url }}" defer></script>
+</body>
+</html>
