@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% if template.name == 'index' %}Genisis Nutrition{% else %}{{ page_title }} | Genisis Nutrition{% endif %}</title>
-{% if template.name == 'index' %}<meta name="description" content="Genisis Nutrition — suplementos alimentares premium para performance, qualidade e resultado real. Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA.">
+{% if template.name == 'index' %}<meta name="description" content="Genisis Nutrition — suplementos alimentares premium para performance, qualidade e resultado real. Creatina, whey, pré-treinos, vitaminas e muito mais, fabricados conforme as normas da ANVISA.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Genisis Nutrition">
 <meta property="og:title" content="Genisis Nutrition — Suplementos de verdade, resultado real">
-<meta property="og:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA. Frete grátis e parcelamento sem juros.">
+<meta property="og:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, fabricados conforme as normas da ANVISA. Frete grátis e parcelamento sem juros.">
 <meta property="og:image" content="{{ 'logo-genisis.png' | asset_url | prepend: 'https:' }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Genisis Nutrition — Suplementos de verdade, resultado real">
-<meta name="twitter:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, com a aprovação da ANVISA.">
+<meta name="twitter:description" content="Creatina, whey, pré-treinos, vitaminas e muito mais, fabricados conforme as normas da ANVISA.">
 <meta name="twitter:image" content="{{ 'logo-genisis.png' | asset_url | prepend: 'https:' }}">{% else %}<meta name="description" content="{{ page_description | default: shop.description | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 {{ 'genisis-style.css' | asset_url | stylesheet_tag }}
@@ -55,7 +55,7 @@
     <div class="fmodal-content" id="fmc-revendedor">
       <div class="fm-eyebrow">🤝 Parceria</div>
       <h2>SEJA NOSSO <span>REVENDEDOR</span></h2>
-      <p>Sua loja pode ter produtos de qualidade comprovada, com laudos aprovados pela ANVISA — e todo o suporte da Genisis Nutrition por trás.</p>
+      <p>Sua loja pode ter produtos de qualidade comprovada, fabricados conforme as normas da ANVISA — e todo o suporte da Genisis Nutrition por trás.</p>
       <p>É rápido: preencha o formulário de cadastro abaixo e nossa equipe entra em contato com todos os detalhes da parceria.</p>
       <a class="fm-cta" href="https://forms.gle/3ME7LXziDUV23weX9" target="_blank" rel="noopener">📋 Fazer meu cadastro de revendedor</a>
       <p class="fm-closing" style="margin-top:22px">Seja Genisis! 💪</p>
