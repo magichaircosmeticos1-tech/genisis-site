@@ -99,3 +99,37 @@ body.pmodal-lock{overflow:hidden}
 
 /* Selo ANVISA: duas linhas sem quebrar */
 .nh-trust-item span{white-space:nowrap}
+
+/* ===== Ajustes de celular ===== */
+@media(max-width:600px){
+  /* cabeçalho compacto: logo e ícones na mesma linha, busca embaixo */
+  .hdr{padding:8px 16px;gap:10px;flex-wrap:wrap}
+  .logo{height:48px}
+  .logo img{max-height:38px;max-width:150px}
+  .hdr-actions{gap:14px}
+  .hbtn{font-size:10px}
+  .hbtn svg{width:20px;height:20px}
+  .search{margin-top:2px}
+  .search input{padding:8px 0}
+  /* banners: mostra a foto do produto acima do texto */
+  .hero .h-product,.hero-reverse .hero-inner>.h-product{display:flex;order:-1;justify-content:center;margin:0 0 6px}
+  .hero .h-product img{max-height:230px;width:auto;max-width:78%}
+  .hero .h-product .prod-tags{display:none}
+  .hero .h-brinde{transform:scale(.82);transform-origin:right bottom}
+  .hero-citrus2 .h-product{display:none}
+  /* banner do Shot: escurece a foto pra o texto ficar legível */
+  .hero-citrus2{position:relative}
+  .hero-citrus2::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.45) 60%,rgba(10,10,10,.65) 100%);z-index:1}
+  .hero-citrus2 .hero-inner{position:relative;z-index:2}
+  .hero-citrus2 .h-price{background:rgba(10,10,10,.75)}
+}
+/* grades de produto: 2 por linha no celular */
+@media(max-width:420px){
+  .pg{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+  .pc .pinfo{padding:10px}
+  .pc .pname{font-size:11.5px;line-height:1.3;min-height:3.9em}
+  .pc .pm{font-size:17px}
+  .pc .pi{font-size:10px}
+  .pc .bcomp{font-size:12px;padding:9px 6px}
+  .pc .pbadges .bp{font-size:9px;padding:2px 6px}
+}
