@@ -8,7 +8,7 @@
     </div>
     <div class="pmodal-body gp-body">
       <h1 class="pmodal-title">{{ product.title }}</h1>
-      <div class="pmodal-price-row"><span class="pmodal-price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <span class="pmodal-old">{{ product.compare_at_price | money }}</span>{% endif %}</span><span class="pmodal-inst">ou 3x de {{ product.price | divided_by: 3 | money }} sem juros</span></div>
+      <div class="pmodal-price-row"><span class="pmodal-price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <span class="pmodal-old">{{ product.compare_at_price | money }}</span>{% endif %}</span><span class="pmodal-inst">ou 2x de {{ product.price | divided_by: 2 | money }} sem juros</span></div>
       {%- form 'product', product, class: 'gp-form' -%}
         {%- unless product.has_only_default_variant -%}
         <div class="pmodal-flavors">{%- for v in product.variants -%}<label class="pmodal-flavor-btn gp-flavor"><input type="radio" name="id" value="{{ v.id }}"{% if v == product.selected_or_first_available_variant %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} (esgotado){% endunless %}</label>{%- endfor -%}</div>
