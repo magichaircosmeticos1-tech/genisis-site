@@ -45,3 +45,6 @@ body.pmodal-lock{overflow:hidden}
 .pmodal-old{white-space:nowrap}
 .pmodal-thumbs:empty{display:none}
 #pmodal-btns button.bcomp[disabled]{background:#333}
+
+/* Selo ANVISA: duas linhas sem quebrar */
+.nh-trust-item span{white-space:nowrap}
