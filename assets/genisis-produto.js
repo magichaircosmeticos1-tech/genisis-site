@@ -3,7 +3,7 @@ function parseBody(p){
   if(p._parsed) return p;
   var d = new DOMParser().parseFromString('<div>' + (p.body || '') + '</div>', 'text/html');
   var g = function(sel){ var e = d.querySelector(sel); return e ? e.innerText || e.textContent : ''; };
-  p.desc = g('.g-desc'); p.uso = g('.g-uso');
+  p.desc = g('.g-desc'); p.uso = g('.g-uso').replace(/^\s*Sugest[aã]o de uso:\s*/i, '');
   p.tables = [].map.call(d.querySelectorAll('table.g-tab'), function(t){
     var cap = t.querySelector('caption');
     return { label: t.getAttribute('data-label') || 'Tabela', caption: cap ? cap.textContent : '',
@@ -80,7 +80,7 @@ function openProductModal(id){
     buyBtn.style.cursor = ok ? 'pointer' : 'not-allowed';
   };
   refreshBuy();
-  flavorsEl.addEventListener('click', function(){ setTimeout(refreshBuy, 0); });
+  flavorsEl.addEventListener('click', function(){ setTimeout(function(){ refreshBuy(); var v = pickVariant(); if(v && v.img){ document.getElementById('pmodal-img').src = v.img; } }, 0); });
   buyBtn.onclick = function(){
     var v = pickVariant(); if(!v || !v.available) return;
     buyBtn.disabled = true; buyBtn.textContent = 'Adicionando…';
