@@ -96,3 +96,6 @@ body.pmodal-lock{overflow:hidden}
 /* Stories: 6 círculos, mais respiro */
 .stories-scroll{gap:28px}
 @media (max-width:600px){.stories-scroll{gap:16px;justify-content:flex-start}}
+
+/* Selo ANVISA: duas linhas sem quebrar */
+.nh-trust-item span{white-space:nowrap}
