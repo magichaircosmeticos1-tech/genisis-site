@@ -12,79 +12,38 @@
     window.genisisLenis=lenis;
   }
 
-  /* ---------- a história do dia ---------- */
-  var dia=$('.dia'), ceu=$('.dia-ceu'), cenas=$$('.cena'), rel=$('.relogio'), rb=rel?$$('b',rel):[], M=null;
-  var CEU=[[10,10,10],[34,12,0],[10,10,10],[10,10,10]];
+  /* ---------- banners: cada um cobre o anterior; o pote assenta e o título desliza ---------- */
+  var dia=$('.dia'), cenas=$$('.cena'), M=null;
   function topo(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;}
   function medir(){
-    if(!dia||!dia.offsetParent&&dia.offsetHeight===0){M=null;return;}
-    var W=raiz.clientWidth,H=innerHeight,cel=W<=700, base=topo(dia);
-    M={W:W,H:H,cel:cel,base:base,fim:base+dia.offsetHeight,c:cenas.map(function(c,i){
-      var f=c.querySelector('.cena-fixa'), a=c.querySelector('.cena-prod'), im=a.querySelector('img');
-      var x=0,y=0,e=a;while(e&&e!==f){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;if(e===c)break;}
-      var w=im.offsetWidth,h=im.offsetHeight; x+=im.offsetLeft+w/2; y+=im.offsetTop+h/2;
-      var t0=base+c.offsetTop, topoVis=i===0?Math.max(0,t0):0;
-      var tx=c.querySelector('.cena-txt'), fr=f.getBoundingClientRect(), tr=tx.getBoundingClientRect();
-      /* o disco nunca encosta no texto: o raio respeita a distância até ele */
-      var folga=cel?(tr.top-fr.top)-y-8:(tr.left-fr.left>x?(tr.left-fr.left)-x:x-(tr.left-fr.left)-Math.max.apply(null,$$('.ln',c).map(function(l){return l.firstChild.offsetWidth;})))-18;
-      var r=i===2?Math.hypot(W,H)*1.05:Math.min(h*[.64,.66,0,.6][i],Math.max(folga,h*.5));
-      return {el:c,esq:c.classList.contains('esq'),txt:c.querySelector('.cena-txt'),img:im,ln:$$('.ln>span',c),t:t0,h:c.offsetHeight,fh:f.offsetHeight,x:x,y:y,ph:h,r:r,min:+c.dataset.min,desce:topoVis};
-    })};
+    if(!dia||!dia.offsetHeight){M=null;return;}
+    var y=topo(dia),ac=0;
+    M={W:raiz.clientWidth,H:innerHeight,base:y,fim:y+dia.offsetHeight,c:cenas.map(function(c){
+      var o={f:c.querySelector('.cena-fixa'),esq:c.classList.contains('esq'),im:$$('.cena-prod img',c),ln:$$('.ln>span',c),t:y+ac,h:c.offsetHeight};ac+=o.h;return o;})};
+    M.cel=M.W<=700;
   }
-  var intro=calmo?1:0;
   function pintarDia(s){
     if(!M) return;
     var vis=s<M.fim&&s+M.H>M.base; document.body.classList.toggle('dia-visivel',vis&&s<M.fim-M.H*.6);
-    if(!vis) return;
-    var n=M.c.length,t=0,i;
-    for(i=0;i<n;i++){
-      var c=M.c[i], ini=i===0?-1e9:c.t, fimHold=c.t+c.h-M.H; if(i===0) fimHold=Math.max(fimHold,c.t);
-      if(s>=ini&&s<=fimHold){t=i;break;}
-      if(i<n-1&&s>fimHold&&s<M.c[i+1].t){t=i+(s-fimHold)/(M.c[i+1].t-fimHold);break;}
-      if(i===n-1&&s>fimHold){t=i;}
-    }
-    var a=Math.min(n-1,Math.floor(t)), b=Math.min(n-1,a+1), p=t-a, A=M.c[a], B=M.c[b];
-    /* o céu começa abaixo da faixa e do cabeçalho enquanto a página está no topo */
-    var solto=Math.max(0,M.base-s), pe=0;
-    var e=suave(p), x=mix(A.x,B.x,e), y=mix(A.y,B.y,e), er=e;
-    if(a===1&&b===2) er=suave((p-.12)/.5);            /* o sol cresce até tomar a tela antes do texto chegar */
-    if(a===2&&b===3) er=suave((p-.3)/.5);
-    if(b===2||a===2) {x=mix(A.x,B.x,suave(a===2?(p-.3)/.7:p/.7)); y=mix(A.y,B.y,suave(a===2?(p-.3)/.7:p/.7));}
-    var r=Math.exp(mix(Math.log(A.r),Math.log(B.r),er));
-    var arco=(a===0?.20:0)*M.H*Math.sin(Math.PI*p); y+=arco;   /* a lua desce no horizonte e volta como sol */
-    if(!M.cel&&n-1===a&&s>A.t+A.h-M.H) y+=(s-(A.t+A.h-M.H))*.35;        /* pôr do sol */
-    r*=mix(.0,1,suave(intro));
-    /* lua: a sombra cobre o disco e vai saindo até virar sol cheio */
-    var l=a===0?lim(p/.72,0,1):1, sx=x+r*mix(.34,2.3,suave(l)), sy=y-r*mix(.16,1.1,suave(l));
-    var cA=CEU[a],cB=CEU[b],cor=[0,1,2].map(function(k){return Math.round(mix(cA[k],cB[k],e));});
-    var st=ceu.style, hs='rgb('+cor+')';
-    st.setProperty('--ceu',hs);st.setProperty('--x',x+'px');st.setProperty('--y',y+'px');st.setProperty('--r',Math.max(0,r)+'px');
-    st.setProperty('--sx',sx+'px');st.setProperty('--sy',sy+'px');st.setProperty('--sr',(l>=1?0:r*1.0)+'px');
-    /* relógio */
-    var m=Math.round(mix(A.min,B.min,p)), hh=Math.floor(m/60)%24, mm=m%60; mm=p>0.02&&p<.98?mm:0; if(p>=.98) hh=Math.floor(B.min/60)%24;
-    var th=(hh<10?'0':'')+hh, tm=(mm<10?'0':'')+mm; if(rb[0].textContent!==th)rb[0].textContent=th; if(rb[1].textContent!==tm)rb[1].textContent=tm;
-    var meio=(a===1&&er>.6)||(a===2&&er<.45); st.setProperty('--cor',meio?'#0a0a0a':'#fff');
-    var rx,ry; if(M.cel){rx=M.W<=700?56:70;ry=30;}
-    else{rx=mix(A.x,B.x,e);ry=M.H*.925-solto;}
-    rel.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
-    /* cada cena: produto gira e assenta, linhas do título correm em sentidos opostos */
+    if(!vis||calmo) return;
     M.c.forEach(function(c,k){
-      var d=k-t; if(Math.abs(d)>1.05) return; var ad=Math.abs(d);
-      if(!calmo){
-        c.img.style.setProperty('--pr',(d*-11).toFixed(2)+'deg'); c.img.style.setProperty('--ps',(1-ad*.16).toFixed(3)); c.img.style.setProperty('--py',(d*-M.H*.07).toFixed(1)+'px');
-        c.ln.forEach(function(el,j){
-          /* no computador as linhas chegam pelo lado de fora, sem passar por cima do sol */
-          var v=M.cel?d*(j%2?-1:1)*.16:ad*(c.esq?1:-1)*(j%2?.13:.05);
-          el.style.setProperty('--dx',(v*M.W).toFixed(1)+'px');});
-      }
-      var op;
-      if(k===2) op=d>0?1-suave((d-.2)/.2):1-suave((-d-.12)/.2);
-      else if(k===1&&d<0) op=1-suave((-d-.08)/.2);      /* sai antes do sol tomar a tela */
-      else if(k===3&&d>0) op=1-suave((d-.12)/.2);
-      else op=1-suave((ad-(M.cel&&d<0?.06:.16))/(M.cel&&d<0?.2:.26));
-      c.txt.style.setProperty('--op',op.toFixed(3)); c.txt.style.visibility=op<.02?'hidden':'';
+      var d=lim((c.t-s)/M.H,-1,1), prox=M.c[k+1], cob=prox?lim(1-(prox.t-s)/M.H,0,1):0;
+      if(k===0) d=Math.min(0,d);
+      var ent=Math.max(0,d), st=c.f.style;                 /* ent: chegando; cob: sendo coberto pelo próximo */
+      st.setProperty('--veu',(cob*.72).toFixed(3));
+      st.setProperty('--by',(ent*M.H*.22-cob*M.H*.12).toFixed(1)+'px'); st.setProperty('--bx',((c.esq?-1:1)*(ent*.16+cob*.06)*M.W).toFixed(1)+'px');
+      c.im.forEach(function(im){
+        im.style.setProperty('--pr',((c.esq?1:-1)*(ent*13-cob*5)).toFixed(2)+'deg'); im.style.setProperty('--ps',(1-ent*.14-cob*.1).toFixed(3)); im.style.setProperty('--py',(ent*M.H*.16-cob*M.H*.05).toFixed(1)+'px');});
+      c.ln.forEach(function(el,j){el.style.setProperty('--dx',((c.esq?1:-1)*ent*(.05+j*.045)*M.W).toFixed(1)+'px');});
     });
   }
+  /* sabores do Vorax no banner */
+  var bs=$$('.sabores button'), fs=$$('.cena-1 .cena-prod img');
+  bs.forEach(function(b,i){b.addEventListener('click',function(){
+    bs.forEach(function(x,k){var on=k===i;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+    fs.forEach(function(f,k){f.classList.toggle('some',k===0&&i!==0);f.classList.toggle('vem',k===i&&k>0);});
+    window.genisisSabor=b.dataset.sabor;
+  });});
 
   /* ---------- destaques: o painel ativo acompanha a leitura ---------- */
   var acc=$('.fx-acc'), pan=acc?$$('.fx-p',acc):[], at=-1;
@@ -117,10 +76,8 @@
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(remedir);
   if(window.ResizeObserver) new ResizeObserver(remedir).observe(document.body);
   window.genisisRemedir=remedir;
-  var t0=null;
   function quadro(t){
     if(lenis) lenis.raf(t);
-    if(intro<1){if(t0===null)t0=t;intro=lim((t-t0-120)/1100,0,1);sujo=true;}
     if(sujo){sujo=false;pintar();}
     requestAnimationFrame(quadro);
   }
@@ -158,6 +115,20 @@
       if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}
     });
   }
+  /* foto certa para cada sabor, na janela e na página do produto */
+  var FT=window.GENISIS_FOTOS||{};
+  function foto(id,sabor){var m=FT[id];return m?(m[sabor]||m['*']||''):'';}
+  var abrirP=window.openProductModal;
+  if(abrirP) window.openProductModal=function(id){
+    abrirP.apply(this,arguments);
+    var fl=$('#pmodal-flavors'), im=$('#pmodal-img'); if(!im) return;
+    var poe=function(){var a=fl&&$('.active',fl),u=foto(id,a?a.textContent.trim():'');if(u)im.src=u;};
+    if(id==='vorax-night-300g'&&window.genisisSabor&&fl) $$('.pmodal-flavor-btn',fl).forEach(function(b){if(b.textContent.trim()===window.genisisSabor)b.click();});
+    poe(); if(fl) fl.onclick=function(){setTimeout(poe,20);};
+    if(FT[id]&&FT[id]['*']){var th=$('.pmodal-thumb img');if(th)th.src=FT[id]['*'];}
+  };
+  var pg=$('.gp-produto'), hp=(location.pathname.match(/products\/([^\/?#]+)/)||[])[1];
+  if(pg&&FT[hp]){var gi=$('#gp-img'),pg2=function(){var c=$('.gp-flavor input:checked'),u=foto(hp,c?c.parentNode.textContent.trim():'');if(u&&gi)gi.src=u;};pg.addEventListener('change',pg2);pg2();}
   janela('openProductModal','closeProductModal','pmodalOverlay');
   janela('openFooterModal','closeFooterModal','fmodalOverlay');
   /* voltou do carrinho pelo botão voltar: recarrega para não ficar janela presa nem carrinho desatualizado */
