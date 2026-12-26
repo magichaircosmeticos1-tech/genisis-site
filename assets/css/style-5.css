@@ -109,7 +109,7 @@ nav a:hover,nav a.on{color:#fff}nav a:hover::after,nav a.on::after{transform:sca
   .fx-acc:not(:hover) .fx-p.on .fx-btn{display:block}
   .fx-acc:not(:hover) .fx-p.on .fx-buy{justify-content:space-between;text-align:left}
   .fx-acc:not(:hover) .fx-p:not(.on) .fx-inst{display:none}
-  .fx-acc .fx-p .fx-name,.fx-acc:hover .fx-p:not(:hover) .fx-name{font-size:clamp(14px,1.42vw,22px)}
+  .fx-acc .fx-p .fx-name,.fx-acc:hover .fx-p:not(:hover) .fx-name{font-size:clamp(12px,1.24vw,20px)}
   .fx-acc .fx-p:hover .fx-name,.fx-acc:not(:hover) .fx-p.on .fx-name{font-size:34px}
 }
 
@@ -322,7 +322,7 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
 @media(max-width:700px){.promo-in{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding-top:22px;padding-bottom:22px}.promo img{height:168px;margin:0;grid-row:1/3}.promo h2{font-size:23px;align-self:end}.promo p{margin-top:8px;font-size:15px}.promo .btn-a{margin:6px 0 0;justify-self:start;align-self:start;background:#0a0a0a;color:#fff;padding:13px 18px}}
 .gc-ganho{font-size:14.5px;font-weight:700;line-height:1.4;margin:12px 0 4px}.gc-ganho.ok{color:var(--laranja)}
 /* o Nutro-G é um pote maior que os encapsulados */
-.fx-acc img[src*="nutro-g"]{height:58%!important}
-.linha-fotos img[src*="nutro-g"]{height:min(28vw,420px)!important}
+.fx-acc img[src*="nutro-g"]{height:53%!important}
+.linha-fotos img[src*="nutro-g"]{height:min(26vw,395px)!important}
 .vitrine img[src*="nutro-g"]{height:clamp(196px,29vw,415px)}
 @media(max-width:700px){.linha-fotos img[src*="nutro-g"]{height:52vw!important}}
