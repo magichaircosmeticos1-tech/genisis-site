@@ -12,29 +12,17 @@
     window.genisisLenis=lenis;
   }
 
-  /* ---------- banners: o pote assenta e o título desliza quando o banner chega ---------- */
-  var dia=$('.dia'), cenas=$$('.cena'), M=null;
+  /* ---------- banners: fotos paradas; aqui só medimos onde eles terminam ---------- */
+  var dia=$('.dia'), M=null;
   function topo(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;}
   function medir(){
     if(!dia||!dia.offsetHeight){M=null;return;}
-    var y=topo(dia),ac=0;
-    M={W:raiz.clientWidth,H:innerHeight,base:y,fim:y+dia.offsetHeight,c:cenas.map(function(c){
-      var o={f:c.querySelector('.cena-fixa'),esq:c.classList.contains('esq'),im:$$('.cena-prod img',c),ln:$$('.ln>span',c),t:y+ac,h:c.offsetHeight};ac+=o.h;return o;})};
-    M.cel=M.W<=700;
+    var y=topo(dia);
+    M={H:innerHeight,base:y,fim:y+dia.offsetHeight};
   }
   function pintarDia(s){
     if(!M) return;
     var vis=s<M.fim&&s+M.H>M.base; document.body.classList.toggle('dia-visivel',vis&&s<M.fim-M.H*.6);
-    if(!vis||calmo) return;
-    M.c.forEach(function(c,k){
-      var d=lim((c.t-s)/M.H,-1,1);
-      if(k===0) d=Math.min(0,d);
-      var ent=Math.max(0,d), st=c.f.style;                 
-      st.setProperty('--by',(ent*M.H*.22).toFixed(1)+'px'); st.setProperty('--bx',((c.esq?-1:1)*ent*.16*M.W).toFixed(1)+'px');
-      c.im.forEach(function(im){
-        im.style.setProperty('--pr',((c.esq?1:-1)*ent*13).toFixed(2)+'deg'); im.style.setProperty('--ps',(1-ent*.14).toFixed(3)); im.style.setProperty('--py',(ent*M.H*.1).toFixed(1)+'px');});
-      c.ln.forEach(function(el,j){el.style.setProperty('--dx',((c.esq?1:-1)*ent*(.05+j*.045)*M.W).toFixed(1)+'px');});
-    });
   }
   /* sabores do Vorax no banner */
   var bs=$$('.sabores button'), fs=$$('.cena-1 .cena-prod img');
