@@ -25,7 +25,7 @@
     var vis=s<M.fim&&s+M.H>M.base; document.body.classList.toggle('dia-visivel',vis&&s<M.fim-M.H*.6);
   }
   /* sabores do Vorax no banner */
-  var bs=$$('.sabores button'), fs=$$('.cena-1 .cena-prod img');
+  var bs=$$('.sabores button'), fs=$$('.cena-vorax .cena-prod img');
   bs.forEach(function(b,i){b.addEventListener('click',function(){
     bs.forEach(function(x,k){var on=k===i;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
     fs.forEach(function(f,k){f.classList.toggle('some',k===0&&i!==0);f.classList.toggle('vem',k===i&&k>0);});
