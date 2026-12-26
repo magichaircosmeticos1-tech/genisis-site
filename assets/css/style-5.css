@@ -265,7 +265,7 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
   .cena-prod img,.cena-3 .cena-prod img,.cena-4 .cena-prod img{height:100%;max-height:35svh;max-width:62vw}
   .cena-tit{font-size:min(8.75vw,6.2svh)}
   .cena-fala{font-size:15px;margin-bottom:.5em}.cena-sub{font-size:14.5px;line-height:1.42;margin-top:.7em}
-  .cena-fatos{margin-top:.8em;font-size:12.5px}.cena-fatos li{padding:0 7px}.cena-fatos li:first-child{border:0;padding-left:0}
+  .cena-fatos{margin-top:.8em;font-size:min(12.5px,3.15vw)}.cena-fatos li{padding:0 7px}.cena-fatos li:first-child{border:0;padding-left:0}
   .cena-1 .cena-prod{justify-self:end;margin-right:-1vw}
   .cena-compra{justify-content:space-between;gap:14px;margin-top:16px}
   .cena .h-price-val{font-size:31px}.cena .h-price-inst{font-size:12.5px}
