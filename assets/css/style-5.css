@@ -68,17 +68,43 @@ nav a:hover,nav a.on{color:#fff}nav a:hover::after,nav a.on::after{transform:sca
 .cena .h-price-inst{font-size:14px;color:var(--texto);margin-top:5px}
 .cena-prod{position:relative;display:flex;justify-content:center;justify-self:center}
 .cena-prod img{height:min(60vh,38vw);width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 30px 34px rgba(0,0,0,.45));}
-.cena-2 .cena-prod img,.cena-3 .cena-prod img{height:min(68vh,46vw)}
 .cena-prod .fora{position:absolute;left:50%;top:0;opacity:0;margin-left:0;transform:translateX(-50%)}
-.cena-1 .cena-prod img{transition:opacity .35s}.cena-1 .cena-prod img.some{opacity:0}.cena-1 .cena-prod .fora.vem{opacity:1}
+.cena-vorax .cena-prod img{transition:opacity .35s}.cena-vorax .cena-prod img.some{opacity:0}.cena-vorax .cena-prod .fora.vem{opacity:1}
+/* banner principal: LongLib e Lady Lib, um de cada lado */
+.cena-par .cena-fixa{background:linear-gradient(90deg,#FF6B00 0%,#e85500 12%,#1a0800 35%,#0a0a0a 50%,#1a0800 65%,#e85500 88%,#FF6B00 100%)}
+.cena-par .cena-fixa::before{display:none}
+.cena-par .cena-in{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);column-gap:clamp(12px,2vw,36px);text-align:center}
+.cena-par .cena-prod img{height:min(56vh,36vw)}
+.cena-par .cena-tit{font-size:clamp(28px,min(4.25vw,11vh),74px)}
+.cena-par .cena-sub{margin-left:auto;margin-right:auto}
+.cena-par .cena-compra{justify-content:center;gap:18px;margin-top:12px}
+.par-pe{margin-top:18px}.cena-par .par-pe p{color:#fff}.par-nome{font-size:clamp(16px,1.3vw,20px);font-weight:800}
+.par-sub{font-size:14px;margin-top:3px}
+.par-lado .h-price{text-align:left}.cena-par .par-lado .h-price-val{font-size:clamp(22px,1.75vw,28px)}
+.cena-par .par-lado .h-price-inst{font-size:12px;color:#fff;white-space:nowrap}
+.par-lado .btn-a{padding:13px 16px;font-size:13px;background:#0a0a0a;color:#fff}.par-lado .btn-a:hover{background:#2a2a2a}
+.par-kit{margin-top:clamp(20px,4vh,44px)}.par-kit p{font-size:clamp(16px,1.3vw,20px);font-weight:700}
+.par-kit .h-price{text-align:left}.cena-par .h-price-inst{white-space:nowrap}
+/* banner da creatina: nome de ponta a ponta com o pote na frente */
+.cena-crea{height:max(100vh,640px);height:max(100svh,640px)}
+.cena-crea .cena-fixa{display:block;background:linear-gradient(180deg,#0a0a0a 0%,#1a0800 22%,#e85500 62%,#FF6B00 100%)}
+.cena-crea .cena-fixa::before{display:none}
+.crea-tit{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:min(14.4vw,42vh);font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.045em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.cena-crea .cena-prod{position:absolute;left:50%;bottom:5%;transform:translateX(-50%)}
+.cena-crea .cena-prod img{height:min(70vh,46vw);max-width:none}
+.crea-pe{position:absolute;left:0;right:0;bottom:9%;max-width:var(--larg);margin:0 auto;padding:0 var(--margem);display:flex;justify-content:space-between;align-items:flex-end;color:#0a0a0a;pointer-events:none}
+.crea-pe>*{width:27%;pointer-events:auto}
+.crea-frase{font-size:clamp(22px,2.1vw,34px);font-weight:900;font-stretch:115%;line-height:1.05;letter-spacing:-.02em}
+.cena-crea .cena-fatos{row-gap:6px}.cena-crea .cena-fatos li{border-color:#0a0a0a}
+.cena-crea .cena-compra{flex-direction:column;align-items:flex-start;gap:16px;margin:0;padding-left:3%}
+.cena-crea .h-price-val,.cena-crea .h-price-inst{color:#0a0a0a}
+.cena-crea .btn-a{background:#0a0a0a;color:#fff}.cena-crea .btn-a:hover{background:#2a2a2a}
 .sabores{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5em}
 .sabores button{font:700 14px "Archivo",sans-serif;color:#fff;background:rgba(10,10,10,.5);border:1.5px solid #5a5a5a;border-radius:6px;padding:9px 14px;cursor:pointer;transition:border-color .2s,background .2s}
 .sabores button:hover{border-color:#fff}.sabores .on{border-color:var(--laranja);background:var(--laranja);color:#0a0a0a}
 .mov .cena-txt{opacity:var(--op,1)}
 /* abertura: as linhas do primeiro título sobem uma vez */
 @keyframes sobe{from{transform:translate3d(0,110%,0)}}
-.mov .cena-1 .ln>span{animation:sobe .9s cubic-bezier(.16,1,.3,1) backwards}
-.mov .cena-1 .ln:nth-child(2)>span{animation-delay:.08s}.mov .cena-1 .ln:nth-child(3)>span{animation-delay:.16s}.mov .cena-1 .ln:nth-child(4)>span{animation-delay:.24s}
 
 
 /* ===== seções ===== */
@@ -241,14 +267,29 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
   .cena-in,.cena.esq .cena-in{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:100%;padding-top:14px;padding-bottom:22px;row-gap:14px}
   .cena:not(.cena-1) .cena-in{padding-top:calc(var(--topo) + 20px)}
   .cena-prod,.cena.esq .cena-prod{order:-1;height:100%;min-height:0;align-items:center}
-  .cena-prod img,.cena-2 .cena-prod img,.cena-3 .cena-prod img{height:100%;max-height:35svh;max-width:62vw}
+  .cena-prod img{height:100%;max-height:35svh;max-width:62vw}
   .cena-tit{font-size:min(8.75vw,6.2svh)}
   .cena-fala{font-size:15px;margin-bottom:.5em}.cena-sub{font-size:14.5px;line-height:1.42;margin-top:.7em}
   .cena-fatos{margin-top:.8em;font-size:min(12.5px,3.15vw)}.cena-fatos li{padding:0 7px}.cena-fatos li:first-child{border:0;padding-left:0}
-  .cena-1 .cena-fatos{display:none}.sabores{margin-top:.9em;gap:6px}.sabores button{font-size:12.5px;padding:8px 11px}
+  .cena-vorax .cena-fatos{display:none}.sabores{margin-top:.9em;gap:6px}.sabores button{font-size:12.5px;padding:8px 11px}
   .cena-compra{justify-content:space-between;gap:14px;margin-top:16px}
   .cena .h-price-val{font-size:31px}.cena .h-price-inst{font-size:12.5px}
   .cena .h-btns{flex:0 0 auto}.btn-a{width:auto;padding:16px 22px;font-size:14px}
+  /* celular: os dois lado a lado, cada um com o seu botão */
+  .cena-par.cena-1{height:auto}
+  .cena-par .cena-fixa{background:linear-gradient(180deg,#0a0a0a 0%,#1a0800 16%,#e85500 50%,#FF6B00 72%,#e85500 100%)}
+  .cena-par .cena-in{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:18px 12px;padding-top:26px;padding-bottom:26px}
+  .cena-par .cena-txt{display:contents}
+  .cena-par .cena-tit{grid-column:1/-1;order:-3;font-size:min(9.6vw,48px)}.cena-par .cena-sub{display:block;grid-column:1/-1;order:-2;margin-top:-8px;font-size:15px}
+  .cena-par .cena-prod{height:auto;order:0}.cena-par .cena-prod img{height:33svh;min-height:200px;max-height:none;max-width:100%}
+  .cena-par .par-lado .cena-compra{flex-direction:column;gap:10px;margin-top:8px}.cena-par .par-lado .h-price{text-align:center}
+  .cena-par .par-lado .h-btns,.cena-par .par-lado .btn-a{width:100%}.par-pe{margin-top:12px}.par-nome{font-size:15px}.par-sub{font-size:12.5px;min-height:2.7em}
+  .cena-par .par-kit{grid-column:1/-1;order:3;margin:0;padding:16px;background:#0a0a0a;border-radius:6px}.par-kit .cena-compra{justify-content:space-between!important}
+  .cena-crea{height:max(100svh,600px)}
+  .crea-tit{top:calc(var(--topo) + 26px);font-size:14.2vw}
+  .cena-crea .cena-prod{height:auto;bottom:auto;top:calc(var(--topo) + 26px + 9.5vw)}.cena-crea .cena-prod img{height:min(46svh,92vw);max-height:none;max-width:none}
+  .crea-pe{display:block;bottom:24px}.crea-pe>*{width:auto}.crea-frase{font-size:min(4.5vw,20px);white-space:nowrap}
+  .cena-crea .cena-compra{flex-direction:row;align-items:center;justify-content:space-between;padding:0;margin-top:14px}.cena-crea .cena-fatos{display:flex}
   .trust-inner{grid-template-columns:1fr 1fr;gap:20px 14px;padding:24px var(--margem)}
   .ti{align-items:flex-start;flex-direction:column;gap:8px}.ti-ic{font-size:26px}.ti strong{font-size:15px}.ti span{font-size:13px;line-height:1.35;display:block}
   .acao .stories-scroll{gap:18px;margin:0 calc(var(--margem)*-1) 26px;padding:0 var(--margem) 4px}
@@ -319,3 +360,12 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
 
 @media(min-width:701px){#page-kits .linha-fotos img,#page-nutrition .linha-fotos img{margin-left:-.6vw}#page-kits .linha-fotos img{height:min(19.5vw,310px)}#page-kits .linha-fotos img:nth-child(2){height:min(18.5vw,295px)}}
 @media(max-width:700px){.linha-fotos img{height:40vw}.linha-fotos img[src*="nutro-g"]{height:46vw!important}#page-kits .linha-fotos img{height:31vw}#page-kits .linha-fotos img:nth-child(2){height:29vw}}
+
+@media(min-width:701px) and (max-width:1180px){
+  .cena-crea{height:clamp(600px,76vw,100svh);min-height:0}
+  .cena-par .par-lado .cena-compra{flex-direction:column;gap:10px}.cena-par .par-lado .h-price{text-align:center}
+  .par-kit .btn-a{white-space:nowrap;padding:15px 18px}.par-kit .cena-compra{flex-wrap:wrap}
+}
+@media(max-width:700px){.par-kit .btn-a{padding:15px 14px;font-size:13px;white-space:nowrap}.cena .btn-a{white-space:nowrap}}
+@media(max-width:380px){.cena .btn-a{padding:15px 14px;font-size:13px}.cena .h-price-val{font-size:28px}.cena .h-price-inst{font-size:12px;white-space:nowrap}.cena-par .par-lado .h-price-inst{font-size:11.5px}.par-kit{padding:14px 12px!important}}
+@media(max-width:350px){.cena .btn-a{padding:13px 9px;font-size:11.5px}.cena .h-price-val{font-size:24px}.cena .h-price-inst,.cena-par .par-lado .h-price-inst{font-size:10.5px}.cena-par .cena-in{column-gap:8px}.cena .cena-compra{gap:8px}}
