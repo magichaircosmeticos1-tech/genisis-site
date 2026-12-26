@@ -28,7 +28,7 @@
       /* o disco nunca encosta no texto: o raio respeita a distância até ele */
       var folga=cel?(tr.top-fr.top)-y-8:(tr.left-fr.left>x?(tr.left-fr.left)-x:x-(tr.left-fr.left)-Math.max.apply(null,$$('.ln',c).map(function(l){return l.firstChild.offsetWidth;})))-18;
       var r=i===2?Math.hypot(W,H)*1.05:Math.min(h*[.64,.66,0,.6][i],Math.max(folga,h*.5));
-      return {el:c,txt:c.querySelector('.cena-txt'),img:im,ln:$$('.ln>span',c),t:t0,h:c.offsetHeight,fh:f.offsetHeight,x:x,y:y,ph:h,r:r,min:+c.dataset.min,desce:topoVis};
+      return {el:c,esq:c.classList.contains('esq'),txt:c.querySelector('.cena-txt'),img:im,ln:$$('.ln>span',c),t:t0,h:c.offsetHeight,fh:f.offsetHeight,x:x,y:y,ph:h,r:r,min:+c.dataset.min,desce:topoVis};
     })};
   }
   var intro=calmo?1:0;
@@ -55,7 +55,7 @@
     if(n-1===a&&s>A.t+A.h-M.H) y+=(s-(A.t+A.h-M.H))*.35;        /* pôr do sol */
     r*=mix(.0,1,suave(intro));
     /* lua: a sombra cobre o disco e vai saindo até virar sol cheio */
-    var l=a===0?p:1, sx=x+r*mix(.34,2.3,suave(l)), sy=y-r*mix(.16,1.1,suave(l));
+    var l=a===0?lim(p/.72,0,1):1, sx=x+r*mix(.34,2.3,suave(l)), sy=y-r*mix(.16,1.1,suave(l));
     var cA=CEU[a],cB=CEU[b],cor=[0,1,2].map(function(k){return Math.round(mix(cA[k],cB[k],e));});
     var st=ceu.style, hs='rgb('+cor+')';
     st.setProperty('--ceu',hs);st.setProperty('--x',x+'px');st.setProperty('--y',y+'px');st.setProperty('--r',Math.max(0,r)+'px');
@@ -72,13 +72,16 @@
       var d=k-t; if(Math.abs(d)>1.05) return; var ad=Math.abs(d);
       if(!calmo){
         c.img.style.setProperty('--pr',(d*-11).toFixed(2)+'deg'); c.img.style.setProperty('--ps',(1-ad*.16).toFixed(3)); c.img.style.setProperty('--py',(d*-M.H*.07).toFixed(1)+'px');
-        c.ln.forEach(function(el,j){el.style.setProperty('--dx',(d*(j%2?-1:1)*M.W*(M.cel?.16:.10)).toFixed(1)+'px');});
+        c.ln.forEach(function(el,j){
+          /* no computador as linhas chegam pelo lado de fora, sem passar por cima do sol */
+          var v=M.cel?d*(j%2?-1:1)*.16:ad*(c.esq?1:-1)*(j%2?.13:.05);
+          el.style.setProperty('--dx',(v*M.W).toFixed(1)+'px');});
       }
       var op;
       if(k===2) op=d>0?1-suave((d-.2)/.2):1-suave((-d-.12)/.2);
       else if(k===1&&d<0) op=1-suave((-d-.08)/.2);      /* sai antes do sol tomar a tela */
       else if(k===3&&d>0) op=1-suave((d-.12)/.2);
-      else op=1-suave((ad-(M.cel&&d<0?.06:.26))/(M.cel&&d<0?.2:.26));
+      else op=1-suave((ad-(M.cel&&d<0?.06:.16))/(M.cel&&d<0?.2:.26));
       c.txt.style.setProperty('--op',op.toFixed(3)); c.txt.style.visibility=op<.02?'hidden':'';
     });
   }

@@ -1,6 +1,6 @@
 /* ===== Genisis 2027: um dia no scroll ===== */
 @font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--texto:rgba(255,255,255,.78);--topo:64px;--margem:clamp(18px,3.4vw,56px);--larg:1400px}
+:root{--texto:rgba(255,255,255,.78);--topo:64px;--margem:clamp(18px,3.4vw,56px);--larg:1600px}
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
 body,button,input{font-family:"Archivo","Segoe UI",Arial,sans-serif}
@@ -55,7 +55,7 @@ nav a:hover,nav a.on{color:#fff}nav a:hover::after,nav a.on::after{transform:sca
 .cena{position:relative;z-index:1;height:124vh}
 .cena-fixa{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:clip}
 .cena-1 .cena-fixa{height:calc(100vh - 95px);height:calc(100svh - 95px)}
-.cena-in{width:100%;max-width:1660px;margin:0 auto;padding:0 var(--margem);display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;column-gap:clamp(16px,3vw,56px)}
+.cena-in{width:100%;max-width:var(--larg);margin:0 auto;padding:0 var(--margem);display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;column-gap:clamp(16px,3vw,56px)}
 .cena.esq .cena-in{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
 .cena.esq .cena-prod{order:-1}
 .cena-fala{font-size:clamp(16px,1.35vw,21px);font-weight:600;color:var(--texto);margin-bottom:.8em}
