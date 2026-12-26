@@ -52,7 +52,7 @@
     if(b===2||a===2) {x=mix(A.x,B.x,suave(a===2?(p-.3)/.7:p/.7)); y=mix(A.y,B.y,suave(a===2?(p-.3)/.7:p/.7));}
     var r=Math.exp(mix(Math.log(A.r),Math.log(B.r),er));
     var arco=(a===0?.20:0)*M.H*Math.sin(Math.PI*p); y+=arco;   /* a lua desce no horizonte e volta como sol */
-    if(n-1===a&&s>A.t+A.h-M.H) y+=(s-(A.t+A.h-M.H))*.35;        /* pôr do sol */
+    if(!M.cel&&n-1===a&&s>A.t+A.h-M.H) y+=(s-(A.t+A.h-M.H))*.35;        /* pôr do sol */
     r*=mix(.0,1,suave(intro));
     /* lua: a sombra cobre o disco e vai saindo até virar sol cheio */
     var l=a===0?lim(p/.72,0,1):1, sx=x+r*mix(.34,2.3,suave(l)), sy=y-r*mix(.16,1.1,suave(l));
