@@ -21,7 +21,11 @@
     </div>
     <div class="gc-resumo">
       <div class="gc-sub"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
-      <p class="gc-obs">Frete e descontos calculados no pagamento. Frete grátis para todo o Brasil acima de R$ 249,99.</p>
+      {%- assign falta = 24999 | minus: cart.total_price -%}
+      {%- assign faltac = 19900 | minus: cart.total_price -%}
+      <p class="gc-ganho{% if faltac < 0 %} ok{% endif %}">{% if faltac < 0 %}Sua coqueteleira Genisis é grátis neste pedido{% else %}Compras acima de R$ 199 ganham uma coqueteleira Genisis{% endif %}</p>
+      <div class="gc-frete">{% if falta > 0 %}Faltam {{ falta | money }} para o frete grátis no Brasil. Em SP, é grátis acima de R$ 199{% else %}Seu frete é grátis{% endif %}<div class="gc-barra"><i style="width:{{ cart.total_price | times: 100 | divided_by: 24999 | at_most: 100 }}%"></i></div></div>
+      <p class="gc-obs">Frete e descontos calculados no pagamento. </p>
       <button type="submit" name="update" class="btn-b gc-atualizar">Atualizar carrinho</button>
       <button type="submit" name="checkout" class="bcomp gc-finalizar">Finalizar compra</button>
       <a href="{{ routes.root_url }}" class="gc-continuar">← Continuar comprando</a>
