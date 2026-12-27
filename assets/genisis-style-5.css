@@ -373,3 +373,5 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
   .cena-crea .cena-fixa::before{left:50%;margin-left:-50vw}
 }
 @media(max-width:350px){.cena-par .par-lado .h-price-inst{font-size:10.5px}.cena-par .h-price-val{font-size:23px}.par-kit .btn-a{padding:13px 9px;font-size:11.5px}}
+/* origem: só o botão, acima do rodapé */
+.origem{display:flex;justify-content:center;align-items:center;min-height:0;padding:clamp(32px,4vw,56px) var(--margem)}
