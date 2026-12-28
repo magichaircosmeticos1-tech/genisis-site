@@ -461,3 +461,6 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
 .comp12 strong{color:#fff;font-weight:800;white-space:nowrap}
 .comp12 span{font-size:14px;text-align:right}
 @media(max-width:560px){.fmodal-content .comp12{grid-template-columns:1fr}.fmodal-content .comp12 li{padding:10px 0}}
+
+/* sem depoimentos: os vídeos fecham a seção antes da faixa de garantias */
+#page-home .acao .section{padding-bottom:clamp(40px,4.6vw,76px)}
