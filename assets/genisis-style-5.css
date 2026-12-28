@@ -446,3 +446,18 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
   .cena-crea.esq .cena-fixa{background:linear-gradient(0deg,#0a0a0a 0%,#0d0d0d 46%,#1a0800 60%,#e85500 88%,#FF6B00 100%)}
   .cena-crea.esq .cena-fixa::before{left:50%}
 }
+
+/* botão "12 componentes" e a janela dele */
+.fato-btn{position:relative;font:inherit;line-height:1.15;color:#fff;background:#0a0a0a;border:1.5px solid var(--laranja);border-radius:6px;padding:6px 11px;margin:-8px 0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.fato-btn::after{content:"";position:absolute;inset:-9px -6px}
+.fato-btn:hover{background:var(--laranja);color:#0a0a0a}
+.cena-crea.esq .cena-fatos{align-items:center}
+.cena-crea.esq .cena-fatos li:first-child{border:0;padding-left:0}
+@media(max-width:700px){.cena-crea.esq .cena-fatos{flex-wrap:nowrap;font-size:min(12.5px,3.02vw);white-space:nowrap}.fato-btn{padding:6px 8px}.cena-crea.esq .cena-fatos li{padding:0 6px}.cena-crea.esq .cena-fatos li:first-child{padding-left:0}}
+#fmc-imuneg h2 span{display:block}
+.fmodal-content .comp12{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin:0}
+.fmodal-content .comp12 li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:12px 0;border-top:1px solid #2a2a2a;line-height:1.3}
+.fmodal-content .comp12 li::before{content:none}
+.comp12 strong{color:#fff;font-weight:800;white-space:nowrap}
+.comp12 span{font-size:14px;text-align:right}
+@media(max-width:560px){.fmodal-content .comp12{grid-template-columns:1fr}.fmodal-content .comp12 li{padding:10px 0}}
