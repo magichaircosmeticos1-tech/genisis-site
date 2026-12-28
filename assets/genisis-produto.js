@@ -159,6 +159,7 @@ document.addEventListener('keydown', function(e){
     for(var id in PRODUCTS){
       if(!PRODUCTS.hasOwnProperty(id)) continue;
       var p = PRODUCTS[id];
+      if(p && p.variants && !p.variants.some(function(v){ return v.available; })) continue;
       if(p && p.name && normalize(p.name).indexOf(q) !== -1){
         matches.push({id:id, p:p});
       }
