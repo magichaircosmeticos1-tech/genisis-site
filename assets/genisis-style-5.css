@@ -436,37 +436,13 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
 }
 @media(max-width:760px){.origem{align-items:stretch}.origem .btn-rev{grid-column:1/-1}}
 
-/* Imune-G: lata deitada, benefícios e os 12 componentes */
-.cena-shot .cena-tit{font-size:clamp(28px,min(3.7vw,7.8vh),58px)}
-.cena-shot .cena-prod{align-self:end;padding-bottom:6px}
-.cena-shot .cena-prod::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0));z-index:0}
-.cena-shot .cena-prod img{position:relative;z-index:1;width:min(430px,33vw);height:auto;filter:none}
-.shot-ben{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
-.shot-ben li{border-top:2px solid var(--laranja);padding-top:10px;font-size:14px;line-height:1.45;color:var(--texto)}
-.shot-ben strong{display:block;color:#fff;font-size:16px;font-weight:800;line-height:1.2;margin-bottom:4px}
-.shot-dose{font-size:14px;line-height:1.35;color:var(--texto)}
-.shot-dose strong{display:block;color:#fff;font-size:16px;font-weight:800}
-.shot-comp{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3.4vw,52px);align-items:center;margin-top:20px;padding:18px 26px;background:#0a0a0a;border-radius:8px}
-.shot-comp p{font-size:14px;line-height:1.4;color:var(--texto);white-space:nowrap}
-.shot-comp p strong{display:block;color:var(--laranja);font-size:18px;font-weight:900;font-stretch:112%;letter-spacing:-.02em}
-.shot-comp ul{list-style:none;display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:8px 18px}
-.shot-comp li{font-size:clamp(13.5px,1.1vw,16px);font-weight:700;color:#fff;white-space:nowrap}
-@media(max-width:1180px) and (min-width:701px){.shot-ben{gap:14px}.shot-ben li{font-size:13px}.shot-comp{grid-template-columns:1fr;gap:12px}.shot-comp p strong{display:inline;margin-right:10px}.cena-shot .cena-compra{flex-wrap:wrap;gap:14px 20px}}
+/* Imune-G: mesmo banner da creatina, espelhado */
+.cena-crea.esq .cena-in{grid-template-columns:auto auto;max-width:1160px}
+.cena-crea.esq .cena-prod img{transform:rotate(-10deg);max-width:none}
+.cena-crea.esq .cena-fixa{background:linear-gradient(242deg,#0a0a0a 0%,#0f0f0f 26%,#1a0800 44%,#e85500 80%,#FF6B00 100%)}
+.cena-crea.esq .cena-fixa::before{left:calc(50% - min(22vw,290px))}
 @media(max-width:700px){
-  .cena-shot .cena-tit{font-size:min(8.6vw,38px)}
-  .cena-shot .cena-prod img{width:min(250px,64vw);height:auto;max-width:none}
-  .shot-ben{grid-template-columns:1fr;gap:12px;margin-top:16px}
-  .shot-ben li{border-top:0;border-left:2px solid var(--laranja);padding:0 0 0 12px}
-  .shot-dose{display:none}
-  .shot-comp{grid-template-columns:1fr;gap:12px;margin-top:0;padding:16px}
-  .shot-comp ul{grid-template-columns:repeat(2,1fr);gap:7px 14px}
-  .shot-comp li{font-size:14px}
-}
-.cena-shot.cena,.cena-shot .cena-fixa{height:auto;min-height:0}
-.cena-shot.cena .cena-in{height:auto;padding-top:clamp(30px,3.4vw,54px);padding-bottom:clamp(26px,3vw,46px)}
-@media(max-width:700px){
-  .cena-shot .cena-tit{font-size:min(7.2vw,38px)}
-  .cena-shot.esq .cena-fixa{background:linear-gradient(180deg,#FF6B00 0,#e85500 90px,#1a0800 270px,#0d0d0d 350px,#0a0a0a 100%)}
-  .cena-shot.esq .cena-fixa::before{display:none}
-  .cena-shot .shot-comp{background:#161616}
+  .cena-crea.esq.cena .cena-in{grid-template-columns:minmax(0,1fr)}
+  .cena-crea.esq .cena-fixa{background:linear-gradient(0deg,#0a0a0a 0%,#0d0d0d 46%,#1a0800 60%,#e85500 88%,#FF6B00 100%)}
+  .cena-crea.esq .cena-fixa::before{left:50%}
 }
