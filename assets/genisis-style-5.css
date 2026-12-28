@@ -434,3 +434,4 @@ footer{padding:clamp(50px,6vw,84px) var(--margem) 26px;background:#0a0a0a;border
   .fmodal-content h3.tz-sub:first-of-type{margin:36px 22px 16px}
   .tz-fone{padding:20px 22px;flex-direction:column;align-items:flex-start}
 }
+@media(max-width:760px){.origem .btn-rev{grid-column:1/-1}}
