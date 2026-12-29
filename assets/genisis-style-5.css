@@ -579,11 +579,11 @@ footer{padding:clamp(40px,3.6vw,62px) var(--margem) 24px;border-color:#1a1a1a}
 #page-home .acao .section{padding-top:clamp(36px,3vw,50px);padding-bottom:clamp(36px,3.2vw,54px)}
 
 /* fundo claro atrás dos produtos */
-#destaques,.nut-grid-wrap{background:#f4f4f4}
+.nut-grid-wrap{background:#f4f4f4}
 .nut-grid-wrap{padding:clamp(28px,3vw,48px) var(--margem) clamp(40px,4vw,64px)}
 .nut-grid-inner{max-width:1300px}
-#destaques .sec-title,.nut-grid-wrap .sec-title,.gp-wrap:has(>.pg) .sec-title{color:#111}
-#destaques .sec-title span,.nut-grid-wrap .sec-title span,.gp-wrap:has(>.pg) .sec-title span{color:#d94e00}
+.nut-grid-wrap .sec-title,.gp-wrap:has(>.pg) .sec-title{color:#111}
+.nut-grid-wrap .sec-title span,.gp-wrap:has(>.pg) .sec-title span{color:#d94e00}
 .nut-grid-wrap .sec-tag{color:#555}
 .gp-wrap:has(>.pg){background:#f4f4f4;box-shadow:0 0 0 100vmax #f4f4f4;clip-path:inset(0 -100vmax)}
 .gp-wrap:has(>.pg) .gs-vazio,.gp-wrap:has(>.pg) .gs-pag{color:#333}
@@ -639,15 +639,12 @@ footer{padding:42px var(--margem) 22px}
 
 @media(max-width:1180px){.pg{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 @media(max-width:900px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.feat-inner{grid-template-columns:1fr 1fr;gap:28px}}
-@media(min-width:701px) and (max-width:1180px){#destaques .pg{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--margem)*-1);padding:6px var(--margem) 12px}}
 @media(max-width:700px){
   .h2-tit{font-size:min(7.9vw,37px)}
   .linha-nome{font-size:min(8.6vw,38px)}.linha-in{padding-top:28px}
   .pg{gap:10px}.piw{padding:11px}.pc .pinfo{padding:11px}
   .pc .pname{font-size:12px;min-height:3.9em}.pc .pm{font-size:19px}.pc .pi{font-size:11.5px;margin-bottom:10px}.pc .bcomp{font-size:12.5px;padding:11px 6px}
   .nut-grid-wrap{padding:16px 12px 40px}
-  #destaques .pg{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(var(--margem)*-1);padding:4px var(--margem) 10px;scroll-padding:0 var(--margem)}
-  #destaques .pc{flex:0 0 46vw;scroll-snap-align:start}
   .feat-section{padding:30px var(--margem) 32px}.feat-inner{grid-template-columns:1fr 1fr;gap:26px 18px}
   .feat-item .feat-icon{width:48px;height:48px;font-size:23px}.feat-item h4{font-size:14.5px}.feat-item p{font-size:13px}
   .origem .btn-b{padding:13px 6px}
@@ -656,3 +653,6 @@ footer{padding:42px var(--margem) 22px}
 .nut-grid-wrap .sec-tag{color:#fff}
 .gs-form .bcomp{color:#fff}
 .pmodal-actions a,.pmodal-actions button,[class*="pmodal"] .bcomp,[class*="pmodal"] .btn-a,.pmodal-btn-buy,.pmodal-flavor-btn.active,.btn-a{color:#fff}
+.fx-btn{color:#fff}
+#page-home .fx-sec .section{padding-bottom:clamp(20px,2vw,34px)}
+@media(min-width:1181px){.fx-acc .fx-p:not(.on):not(:hover) .fx-name{font-size:18px;letter-spacing:-.03em}}
