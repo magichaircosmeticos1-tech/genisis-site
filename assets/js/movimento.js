@@ -103,6 +103,7 @@
   }
   /* foto certa para cada sabor, na janela e na página do produto */
   var FT=window.GENISIS_FOTOS||{};
+  window.genisisSabor=window.genisisSabor||'Uva'; /* Vorax abre no sabor da foto principal */
   function foto(id,sabor){var m=FT[id];return m?(m[sabor]||m['*']||''):'';}
   var abrirP=window.openProductModal;
   if(abrirP) window.openProductModal=function(id){
@@ -114,7 +115,7 @@
     if(FT[id]&&FT[id]['*']){var th=$('.pmodal-thumb img');if(th)th.src=FT[id]['*'];}
   };
   var pg=$('.gp-produto'), hp=(location.pathname.match(/products\/([^\/?#]+)/)||[])[1];
-  if(pg&&FT[hp]){var gi=$('#gp-img'),pg2=function(){var c=$('.gp-flavor input:checked'),u=foto(hp,c?c.parentNode.textContent.trim():'');if(u&&gi)gi.src=u;};pg.addEventListener('change',pg2);pg2();}
+  if(pg&&FT[hp]){var gi=$('#gp-img'),pg2=function(){var c=$('.gp-flavor input:checked'),u=foto(hp,c?c.parentNode.textContent.trim():'');if(u&&gi)gi.src=u;};pg.addEventListener('change',pg2);if(hp==='vorax-night-300g')$$('.gp-flavor input').forEach(function(r){if(r.parentNode.textContent.trim()===window.genisisSabor&&!r.checked&&!r.disabled)r.click();});pg2();}
   janela('openProductModal','closeProductModal','pmodalOverlay');
   janela('openFooterModal','closeFooterModal','fmodalOverlay');
   /* voltou do carrinho pelo botão voltar: recarrega para não ficar janela presa nem carrinho desatualizado */
