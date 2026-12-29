@@ -656,3 +656,18 @@ footer{padding:42px var(--margem) 22px}
 .fx-btn{color:#fff}
 #page-home .fx-sec .section{padding-bottom:clamp(20px,2vw,34px)}
 @media(min-width:1181px){.fx-acc .fx-p:not(.on):not(:hover) .fx-name{font-size:18px;letter-spacing:-.03em}}
+
+/* clientes em ação centralizado e logo do topo maior */
+.acao .sec-hdr{justify-content:center;text-align:center}
+.acao .st-label{text-align:center}
+.logo img{width:auto;height:auto}
+@media(min-width:1181px){:root{--topo:100px}.logo img{max-height:80px;max-width:290px}}
+@media(min-width:901px) and (max-width:1180px){.logo img{max-height:60px;max-width:205px}}
+@media(min-width:701px) and (max-width:900px){.logo img{max-height:50px;max-width:190px}}
+@media(max-width:700px){.logo img{max-height:50px;max-width:min(calc(100vw - 222px),186px)}}
+@media(max-width:380px){.hdr-actions{gap:8px}.logo img{max-width:calc(100vw - 206px)}}
+@media(min-width:1181px) and (max-width:1260px){.search{flex:0 1 200px;min-width:0;margin-left:auto}.search *{min-width:0}}
+@media(min-width:901px) and (max-width:1080px){.search{flex:0 1 190px;min-width:0;margin-left:auto}.search *{min-width:0}}
+@media(min-width:901px) and (max-width:980px){.search{flex-basis:120px}.logo img{max-width:170px}}
+@media(min-width:701px){.acao .stories-scroll{justify-content:center}}
+@media(max-width:700px){.acao .stories-scroll{justify-content:safe center}}
