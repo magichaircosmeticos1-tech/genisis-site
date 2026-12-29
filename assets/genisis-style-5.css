@@ -578,15 +578,9 @@ footer{padding:clamp(40px,3.6vw,62px) var(--margem) 24px;border-color:#1a1a1a}
 #page-home .fx-sec .section{padding-bottom:clamp(38px,3.4vw,56px)}
 #page-home .acao .section{padding-top:clamp(36px,3vw,50px);padding-bottom:clamp(36px,3.2vw,54px)}
 
-/* fundo claro atrás dos produtos */
-.nut-grid-wrap{background:#f4f4f4}
 .nut-grid-wrap{padding:clamp(28px,3vw,48px) var(--margem) clamp(40px,4vw,64px)}
 .nut-grid-inner{max-width:1300px}
-.nut-grid-wrap .sec-title,.gp-wrap:has(>.pg) .sec-title{color:#111}
-.nut-grid-wrap .sec-title span,.gp-wrap:has(>.pg) .sec-title span{color:#d94e00}
 .nut-grid-wrap .sec-tag{color:#555}
-.gp-wrap:has(>.pg){background:#f4f4f4;box-shadow:0 0 0 100vmax #f4f4f4;clip-path:inset(0 -100vmax)}
-.gp-wrap:has(>.pg) .gs-vazio,.gp-wrap:has(>.pg) .gs-pag{color:#333}
 
 /* card */
 .pg{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -671,3 +665,12 @@ footer{padding:42px var(--margem) 22px}
 @media(min-width:901px) and (max-width:980px){.search{flex-basis:120px}.logo img{max-width:170px}}
 @media(min-width:701px){.acao .stories-scroll{justify-content:center}}
 @media(max-width:700px){.acao .stories-scroll{justify-content:safe center}}
+
+/* categorias com o mesmo fundo da página principal: preto com brilho laranja */
+.nut-grid-wrap{background:radial-gradient(ellipse 34vw 620px at 0 260px,rgba(255,107,0,.2),rgba(255,107,0,0)),radial-gradient(ellipse 34vw 620px at 100% 820px,rgba(255,107,0,.2),rgba(255,107,0,0)),#050505}
+.nut-grid-wrap .sec-title{color:#fff}.nut-grid-wrap .sec-title span{color:var(--laranja)}
+.linha-topo{background:radial-gradient(circle 33vw at 84% 50%,#FF6B00 0%,#d94e00 34%,rgba(180,50,0,.38) 68%,rgba(180,50,0,0) 100%),linear-gradient(118deg,#050505 0%,#0f0f0f 30%,#1a0800 55%,#a83c00 84%,#c94a00 100%)}
+.pc,.pc:hover{background:#141414}.pc{border-color:#262626}.pc:hover{border-color:var(--laranja);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.piw{background:#141414}
+@media(max-width:700px){.linha-topo{background:radial-gradient(circle at 50% 78%,#FF6B00 0%,#d94e00 26%,rgba(180,50,0,.5) 50%,rgba(180,50,0,0) 74%),linear-gradient(180deg,#050505 0%,#1a0800 40%,#a83c00 100%)}
+.nut-grid-wrap{background:radial-gradient(ellipse 70vw 420px at 0 300px,rgba(255,107,0,.16),rgba(255,107,0,0)),radial-gradient(ellipse 70vw 420px at 100% 1100px,rgba(255,107,0,.16),rgba(255,107,0,0)),#050505}}
