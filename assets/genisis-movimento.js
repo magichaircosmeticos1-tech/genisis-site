@@ -127,11 +127,11 @@
 /* vídeos dos clientes: abre em tela cheia ao tocar */
 (function(){
   var v=document.getElementById('visor'); if(!v) return;
-  var cards=[].slice.call(document.querySelectorAll('.ugc-card[data-video]')), vid=v.querySelector('video'), nome=v.querySelector('.visor-n'), i=0, volta;
+  var cards=[].slice.call(document.querySelectorAll('.ugc-card[data-video]')), vid=v.querySelector('video'), i=0, volta;
   document.body.appendChild(v);
   function mostra(k){
     i=(k+cards.length)%cards.length; var c=cards[i];
-    vid.poster=c.querySelector('.ugc-foto').src; vid.src=c.dataset.video; nome.textContent=c.dataset.nome;
+    vid.poster=c.querySelector('.ugc-foto').src; vid.src=c.dataset.video;
     var p=vid.play(); if(p&&p.catch) p.catch(function(){});
   }
   function abre(k,el){volta=el; v.hidden=false; document.documentElement.classList.add('visor-on'); if(window.lenis&&lenis.stop) lenis.stop(); mostra(k); v.querySelector('.visor-x').focus();}
