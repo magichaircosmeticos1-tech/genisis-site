@@ -706,3 +706,4 @@ button.ugc-card{position:relative;display:block;aspect-ratio:9/16;height:auto;ov
 .h2-vorax .h2-tags{right:calc(100% + 16px)}
 .ugc-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;margin-left:auto;margin-right:auto;gap:16px}
 @media(max-width:700px){.ugc-grid{max-width:none;margin:0 calc(var(--margem)*-1);gap:12px}}
+.h2-crea .h2-prod img{transform:none;width:min(385px,24vw)}@media(max-width:1180px){.h2-crea .h2-prod img{width:min(290px,28vw)}}@media(max-width:700px){.h2-crea .h2-prod img{width:min(215px,55vw);margin:0}}
