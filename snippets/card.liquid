@@ -2,8 +2,8 @@
 {%- assign p = product -%}
 {%- assign inst = p.price | divided_by: 2 | money -%}
 {%- capture b -%}
-{%- if badges != blank -%}{%- assign bl = badges | split: '|' -%}{%- for x in bl -%}{%- assign xb = x | split: ':' -%}<span class="bp {{ xb[1] }}">{{ xb[0] }}</span>{%- endfor -%}{%- endif -%}
-{%- for t in p.tags -%}{%- if t contains 'Vence ' or t == 'Novo' or t == 'Lançamento' -%}<span class="bp bo">{{ t }}</span>{%- elsif t == 'Destaque' -%}<span class="bp bd">{{ t }}</span>{%- endif -%}{%- endfor -%}
+{%- if badges != blank -%}{%- assign bl = badges | split: '|' -%}{%- for x in bl -%}{%- assign xb = x | split: ':' -%}<span class="bp {{ xb[1] }}">{{ xb[0] }}</span>{%- endfor -%}{%- else -%}
+{%- for t in p.tags -%}{%- if t contains 'Vence ' or t == 'Novo' or t == 'Lançamento' -%}<span class="bp bo">{{ t }}</span>{%- elsif t == 'Destaque' -%}<span class="bp bd">{{ t }}</span>{%- endif -%}{%- endfor -%}{%- endif -%}
 {%- unless p.available -%}<span class="bp bd">Esgotado</span>{%- endunless -%}
 {%- endcapture -%}
 {%- if p.available -%}
