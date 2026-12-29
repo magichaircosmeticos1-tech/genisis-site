@@ -122,3 +122,24 @@
   /* tira o emoji do botão da tabela */
   var bt=$('#pmodal-btns'); if(bt&&window.MutationObserver) new MutationObserver(function(){$$('.pmodal-table-btn',bt).forEach(function(b){var l=b.textContent.replace(/^[^A-Za-zÀ-ú]+/,'');if(l!==b.textContent)b.textContent=l;});}).observe(bt,{childList:true});
 })();
+
+/* vídeos dos clientes: abre em tela cheia ao tocar */
+(function(){
+  var v=document.getElementById('visor'); if(!v) return;
+  var cards=[].slice.call(document.querySelectorAll('.ugc-card[data-video]')), vid=v.querySelector('video'), nome=v.querySelector('.visor-n'), i=0, volta;
+  document.body.appendChild(v);
+  function mostra(k){
+    i=(k+cards.length)%cards.length; var c=cards[i];
+    vid.poster=c.querySelector('.ugc-foto').src; vid.src=c.dataset.video; nome.textContent=c.dataset.nome;
+    var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  function abre(k,el){volta=el; v.hidden=false; document.documentElement.classList.add('visor-on'); if(window.lenis&&lenis.stop) lenis.stop(); mostra(k); v.querySelector('.visor-x').focus();}
+  function fecha(){if(v.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); v.hidden=true; document.documentElement.classList.remove('visor-on'); if(window.lenis&&lenis.start) lenis.start(); if(volta) volta.focus();}
+  document.querySelectorAll('[data-cliente]').forEach(function(b){b.addEventListener('click',function(){abre(+b.dataset.cliente,b);});});
+  v.querySelector('.visor-x').onclick=fecha;
+  v.querySelector('.visor-a').onclick=function(){mostra(i-1);};
+  v.querySelector('.visor-p').onclick=function(){mostra(i+1);};
+  v.addEventListener('click',function(e){if(e.target===v) fecha();});
+  vid.addEventListener('ended',function(){mostra(i+1);});
+  document.addEventListener('keydown',function(e){if(v.hidden) return; if(e.key==='Escape') fecha(); if(e.key==='ArrowLeft') mostra(i-1); if(e.key==='ArrowRight') mostra(i+1);});
+})();

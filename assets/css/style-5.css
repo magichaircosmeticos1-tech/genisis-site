@@ -674,3 +674,31 @@ footer{padding:42px var(--margem) 22px}
 .piw{background:#141414}
 @media(max-width:700px){.linha-topo{background:radial-gradient(circle at 50% 78%,#FF6B00 0%,#d94e00 26%,rgba(180,50,0,.5) 50%,rgba(180,50,0,0) 74%),linear-gradient(180deg,#050505 0%,#1a0800 40%,#a83c00 100%)}
 .nut-grid-wrap{background:radial-gradient(ellipse 70vw 420px at 0 300px,rgba(255,107,0,.16),rgba(255,107,0,0)),radial-gradient(ellipse 70vw 420px at 100% 1100px,rgba(255,107,0,.16),rgba(255,107,0,0)),#050505}}
+
+/* banner LongLib + Lady Lib com as fotos reais */
+.cena-par .cena-prod img,.par-lado.ele .cena-prod img,.par-lado.ela .cena-prod img{transform:none;opacity:1;width:auto;height:min(370px,46vh,27vw);filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.par-nome,.par-sub{color:#fff;opacity:1}
+@media(max-width:700px){.cena-par .cena-prod img,.par-lado.ele .cena-prod img,.par-lado.ela .cena-prod img{height:min(56vw,225px)}}
+
+/* vídeos dos clientes */
+button.st,button.ugc-card{font:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer}
+button.ugc-card{position:relative;display:block;aspect-ratio:9/16;height:auto;overflow:hidden;border-radius:10px;background:#161616}
+.st-inner{overflow:hidden}.st-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ugc-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ugc-card:hover .ugc-foto{transform:scale(1.04)}
+.ugc-card .ugc-ov,.ugc-card:hover .ugc-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:1;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.78));z-index:1}
+.ugc-card .ugc-ov svg,.ugc-card:hover .ugc-ov svg{width:52px;height:52px;padding:14px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;transition:background .2s}
+.ugc-card:hover .ugc-ov svg{background:var(--laranja)}
+.ugc-card .ugc-net{z-index:2}
+.ugc-card .ugc-ph{position:absolute;left:0;right:0;bottom:0;top:auto;height:auto;z-index:2;display:block;text-align:left;padding:12px}
+.ugc-card .hdl{display:block;font-size:14px;font-weight:700;white-space:normal;line-height:1.25}
+.visor{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;gap:18px;padding:16px}
+.visor[hidden]{display:none}.visor-on{overflow:hidden}
+.visor-q{position:relative;height:min(92vh,960px);height:min(92dvh,960px);aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;background:#000}
+.visor video{width:100%;height:100%;object-fit:contain;display:block}
+.visor-n{position:absolute;left:14px;top:14px;margin:0;font-size:14px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:7px 11px;border-radius:7px}
+.visor-x,.visor-s{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:0;background:#1c1c1c;color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.visor-s{font-size:28px;line-height:1}.visor-x{position:absolute;top:16px;right:16px}
+.visor-x:hover,.visor-s:hover{background:var(--laranja)}
+@media(max-width:700px){.visor{padding:0}.visor-q{height:100%;width:100%;aspect-ratio:auto;border-radius:0}.visor-s{position:absolute;top:50%;margin-top:-24px;background:rgba(0,0,0,.5)}.visor-a{left:8px}.visor-p{right:8px}}
+.cena-par .par-nome,.cena-par .par-sub{color:#fff;opacity:1;-webkit-text-fill-color:#fff}
