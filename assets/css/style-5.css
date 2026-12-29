@@ -702,3 +702,5 @@ button.ugc-card{position:relative;display:block;aspect-ratio:9/16;height:auto;ov
 .visor-x:hover,.visor-s:hover{background:var(--laranja)}
 @media(max-width:700px){.visor{padding:0}.visor-q{height:100%;width:100%;aspect-ratio:auto;border-radius:0}.visor-s{position:absolute;top:50%;margin-top:-24px;background:rgba(0,0,0,.5)}.visor-a{left:8px}.visor-p{right:8px}}
 .cena-par .par-nome,.cena-par .par-sub{color:#fff;opacity:1;-webkit-text-fill-color:#fff}
+.h2-vorax .h2-prod img{width:min(400px,25vw)}@media(max-width:1180px){.h2-vorax .h2-prod img{width:min(310px,30vw)}}@media(max-width:700px){.h2-vorax .h2-prod img{width:min(215px,54vw)}}
+.h2-vorax .h2-tags{right:calc(100% + 16px)}
